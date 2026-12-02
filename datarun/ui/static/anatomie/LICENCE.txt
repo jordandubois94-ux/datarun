@@ -1,0 +1,6 @@
+corps.bin / corps.json : CC BY-SA 4.0.
+Muscles, os et ligaments : Z-Anatomy, The open source atlas of anatomy (CC BY-SA 4.0), dérivé de BodyParts3D,
+The Database Center for Life Science (CC BY-SA 2.1 Japan). Fichiers glTF repris de github.com/nqwrc/3d-anatomy
+(uniquement muscles, os, articulations ; modèles simplifiés et regroupés par tools/build_body.py).
+Peau et cheveux : BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0.
+img/ : Wikimedia Commons, auteur et licence de chaque image dans images.json.

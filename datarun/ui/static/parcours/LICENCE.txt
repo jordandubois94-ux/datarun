@@ -1,0 +1,3 @@
+ortho.jpg : BD ORTHO (c) IGN, Licence Ouverte Etalab 2.0.
+height.bin : Terrain Tiles (Mapzen / AWS Open Data), notamment EU-DEM et SRTM.
+route.json : calculé par BRouter sur les données (c) les contributeurs d'OpenStreetMap (ODbL). Tracé provisoire.

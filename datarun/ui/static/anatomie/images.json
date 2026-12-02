@@ -1,0 +1,740 @@
+{
+ "vaste_lateral": {
+  "src": "/dr/anatomie/img/vaste_lateral.webp",
+  "w": 287,
+  "h": 820,
+  "fichier": "Vastus lateralis muscle.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Vastus_lateralis_muscle.png"
+ },
+ "vaste_medial": {
+  "src": "/dr/anatomie/img/vaste_medial.webp",
+  "w": 287,
+  "h": 820,
+  "fichier": "Vastus medialis muscle.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Vastus_medialis_muscle.png"
+ },
+ "vaste_intermediaire": {
+  "src": "/dr/anatomie/img/vaste_intermediaire.webp",
+  "w": 187,
+  "h": 820,
+  "fichier": "Gerrish's Text-book of Anatomy (1902) - Fig. 381.png",
+  "auteur": "Frederick Henry Gerrish (1845-1920)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gerrish%27s_Text-book_of_Anatomy_(1902)_-_Fig._381.png"
+ },
+ "sartorius": {
+  "src": "/dr/anatomie/img/sartorius.webp",
+  "w": 330,
+  "h": 412,
+  "fichier": "Sartorius.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sartorius.png"
+ },
+ "semi_tendineux": {
+  "src": "/dr/anatomie/img/semi_tendineux.webp",
+  "w": 302,
+  "h": 820,
+  "fichier": "Semitendinosus muscle.PNG",
+  "auteur": "Mikael Häggström. When using this image in external works, it may be cited as: Häggström, Mikael (2014). \"Medical galler",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Semitendinosus_muscle.PNG"
+ },
+ "long_adducteur": {
+  "src": "/dr/anatomie/img/long_adducteur.webp",
+  "w": 428,
+  "h": 820,
+  "fichier": "Muscle long adducteur.png",
+  "auteur": "Berichard",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Muscle_long_adducteur.png"
+ },
+ "gracile": {
+  "src": "/dr/anatomie/img/gracile.webp",
+  "w": 381,
+  "h": 820,
+  "fichier": "Muscle gracile.png",
+  "auteur": "Berichard",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Muscle_gracile.png"
+ },
+ "bandelette": {
+  "src": "/dr/anatomie/img/bandelette.webp",
+  "w": 330,
+  "h": 495,
+  "fichier": "Anterior Hip Muscles 2.PNG",
+  "auteur": "Beth ohara",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anterior_Hip_Muscles_2.PNG"
+ },
+ "femur": {
+  "src": "/dr/anatomie/img/femur.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Femur_-_anterior_view2.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Femur_-_anterior_view2.png"
+ },
+ "grand_fessier": {
+  "src": "/dr/anatomie/img/grand_fessier.webp",
+  "w": 500,
+  "h": 520,
+  "fichier": "Gluteus maximus.png",
+  "auteur": "Auteur inconnu",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gluteus_maximus.png"
+ },
+ "moyen_fessier": {
+  "src": "/dr/anatomie/img/moyen_fessier.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Gluteus_medius_muscle08.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Gluteus_medius_muscle08.png"
+ },
+ "petit_fessier": {
+  "src": "/dr/anatomie/img/petit_fessier.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Gluteus_minimus_muscle07.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Gluteus_minimus_muscle07.png"
+ },
+ "piriforme": {
+  "src": "/dr/anatomie/img/piriforme.webp",
+  "w": 697,
+  "h": 820,
+  "fichier": "Piriformis.jpg",
+  "auteur": "Johannes Sobotta",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Piriformis.jpg"
+ },
+ "tfl": {
+  "src": "/dr/anatomie/img/tfl.webp",
+  "w": 500,
+  "h": 545,
+  "fichier": "Tensor fasciae latae.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Tensor_fasciae_latae.png"
+ },
+ "psoas_iliaque": {
+  "src": "/dr/anatomie/img/psoas_iliaque.webp",
+  "w": 466,
+  "h": 820,
+  "fichier": "Gray430-en.svg",
+  "auteur": "Jmarchn",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray430-en.svg"
+ },
+ "os_coxal": {
+  "src": "/dr/anatomie/img/os_coxal.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Hip_bone_anterior_high-res.jpg",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Hip_bone_anterior_high-res.jpg"
+ },
+ "labrum": {
+  "src": "/dr/anatomie/img/labrum.webp",
+  "w": 330,
+  "h": 310,
+  "fichier": "Hip.jpg",
+  "auteur": "Protohiro at English Wikipedia Later versions were uploaded by Daoui, Andrew pmk at en.wikipedia.",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hip.jpg"
+ },
+ "pectine": {
+  "src": "/dr/anatomie/img/pectine.webp",
+  "w": 381,
+  "h": 820,
+  "fichier": "Muscle pectiné.png",
+  "auteur": "Berichard",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Muscle_pectin%C3%A9.png"
+ },
+ "ligament_inguinal": {
+  "src": "/dr/anatomie/img/ligament_inguinal.webp",
+  "w": 500,
+  "h": 382,
+  "fichier": "Gray321.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray321.png"
+ },
+ "rotule": {
+  "src": "/dr/anatomie/img/rotule.webp",
+  "w": 820,
+  "h": 681,
+  "fichier": "Patella - facies anterior et posterior patellae.jpg",
+  "auteur": "MAKY.OREL",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Patella_-_facies_anterior_et_posterior_patellae.jpg"
+ },
+ "menisques": {
+  "src": "/dr/anatomie/img/menisques.webp",
+  "w": 400,
+  "h": 326,
+  "fichier": "Gray349.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray349.png"
+ },
+ "ligaments_croises": {
+  "src": "/dr/anatomie/img/ligaments_croises.webp",
+  "w": 820,
+  "h": 747,
+  "fichier": "Knee_diagram.svg",
+  "auteur": "Mysid",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Knee_diagram.svg"
+ },
+ "ligaments_collateraux": {
+  "src": "/dr/anatomie/img/ligaments_collateraux.webp",
+  "w": 500,
+  "h": 454,
+  "fichier": "Gray348.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray348.png"
+ },
+ "tendon_rotulien": {
+  "src": "/dr/anatomie/img/tendon_rotulien.webp",
+  "w": 276,
+  "h": 575,
+  "fichier": "Gray345.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray345.png"
+ },
+ "poplite": {
+  "src": "/dr/anatomie/img/poplite.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Posterior_compartment_of_leg_-_popliteus_muscle.png",
+  "auteur": "Polygon data were generated by Database Center for Life Science (DBCLS)[2]",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Posterior_compartment_of_leg_-_popliteus_muscle.png"
+ },
+ "tibia_os": {
+  "src": "/dr/anatomie/img/tibia_os.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Tibia_-_frontal_view.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Tibia_-_frontal_view.png"
+ },
+ "fibula": {
+  "src": "/dr/anatomie/img/fibula.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Fibula_-_anterior_view.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Fibula_-_anterior_view.png"
+ },
+ "tibial_anterieur": {
+  "src": "/dr/anatomie/img/tibial_anterieur.webp",
+  "w": 510,
+  "h": 510,
+  "fichier": "Tibialis.png",
+  "auteur": "Bildberabetning: sv:Användare:Chrizz. Original uploader was Chrizz at sv.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tibialis.png"
+ },
+ "extenseurs_orteils": {
+  "src": "/dr/anatomie/img/extenseurs_orteils.webp",
+  "w": 213,
+  "h": 820,
+  "fichier": "Extensor digitorum longus.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Extensor_digitorum_longus.png"
+ },
+ "gastrocnemien": {
+  "src": "/dr/anatomie/img/gastrocnemien.webp",
+  "w": 500,
+  "h": 522,
+  "fichier": "Gastrocnemius.png",
+  "auteur": "Auteur inconnu",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gastrocnemius.png"
+ },
+ "soleaire": {
+  "src": "/dr/anatomie/img/soleaire.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Soleus muscle - posterior view.png",
+  "auteur": "Polygon data is generated by Database Center for Life Science (DBCLS)",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Soleus_muscle_-_posterior_view.png"
+ },
+ "tibial_posterieur": {
+  "src": "/dr/anatomie/img/tibial_posterieur.webp",
+  "w": 120,
+  "h": 486,
+  "fichier": "Tibialis posterior.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Tibialis_posterior.png"
+ },
+ "fibulaires": {
+  "src": "/dr/anatomie/img/fibulaires.webp",
+  "w": 250,
+  "h": 804,
+  "fichier": "Gray438.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray438.png"
+ },
+ "achille": {
+  "src": "/dr/anatomie/img/achille.webp",
+  "w": 464,
+  "h": 820,
+  "fichier": "1123_Muscles_of_the_Leg_that_Move_the_Foot_and_Toes_b.png",
+  "auteur": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1123_Muscles_of_the_Leg_that_Move_the_Foot_and_Toes_b.png"
+ },
+ "talus": {
+  "src": "/dr/anatomie/img/talus.webp",
+  "w": 820,
+  "h": 407,
+  "fichier": "Ossa pedis - talus (medialis, lateralis).jpg",
+  "auteur": "MAKY.OREL",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ossa_pedis_-_talus_(medialis,_lateralis).jpg"
+ },
+ "ligaments_cheville": {
+  "src": "/dr/anatomie/img/ligaments_cheville.webp",
+  "w": 600,
+  "h": 487,
+  "fichier": "Gray355.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray355.png"
+ },
+ "calcaneus": {
+  "src": "/dr/anatomie/img/calcaneus.webp",
+  "w": 820,
+  "h": 615,
+  "fichier": "Ossa pedis (sin) - calcaneus (medial view).jpg",
+  "auteur": "MAKY.OREL",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ossa_pedis_(sin)_-_calcaneus_(medial_view).jpg"
+ },
+ "fascia_plantaire": {
+  "src": "/dr/anatomie/img/fascia_plantaire.webp",
+  "w": 392,
+  "h": 820,
+  "fichier": "PlantarAponeurosis.png",
+  "auteur": "Leo Testut",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PlantarAponeurosis.png"
+ },
+ "tarse": {
+  "src": "/dr/anatomie/img/tarse.webp",
+  "w": 400,
+  "h": 400,
+  "fichier": "Tarsus2.png",
+  "auteur": "Original image is by Tubantia, clolor changed by user:was_a_bee",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tarsus2.png"
+ },
+ "metatarsiens": {
+  "src": "/dr/anatomie/img/metatarsiens.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Metatarsal_bones01_-_superior_view.png",
+  "auteur": "BodyParts3D is made by DBCLS.",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Metatarsal_bones01_-_superior_view.png"
+ },
+ "orteils": {
+  "src": "/dr/anatomie/img/orteils.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Phalanges of the foot04 superior view.png",
+  "auteur": "BodyParts3D is made by DBCLS.",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Phalanges_of_the_foot04_superior_view.png"
+ },
+ "muscles_pied": {
+  "src": "/dr/anatomie/img/muscles_pied.webp",
+  "w": 584,
+  "h": 820,
+  "fichier": "Sobo_1909_310.png",
+  "auteur": "Dr. Johannes Sobotta",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sobo_1909_310.png"
+ },
+ "grand_droit": {
+  "src": "/dr/anatomie/img/grand_droit.webp",
+  "w": 510,
+  "h": 510,
+  "fichier": "Rectus_abdominis.png",
+  "auteur": "Auteur inconnu",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rectus_abdominis.png"
+ },
+ "oblique_externe": {
+  "src": "/dr/anatomie/img/oblique_externe.webp",
+  "w": 500,
+  "h": 626,
+  "fichier": "Grays Anatomy Muscle oblique externe.png",
+  "auteur": "Par Henry Vandyke Carter",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grays_Anatomy_Muscle_oblique_externe.png"
+ },
+ "oblique_interne": {
+  "src": "/dr/anatomie/img/oblique_interne.webp",
+  "w": 330,
+  "h": 500,
+  "fichier": "Transversus abdominis.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Transversus_abdominis.png"
+ },
+ "vertebres_lombaires": {
+  "src": "/dr/anatomie/img/vertebres_lombaires.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Lumbar_vertebrae_anterior.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Lumbar_vertebrae_anterior.png"
+ },
+ "erecteurs": {
+  "src": "/dr/anatomie/img/erecteurs.webp",
+  "w": 435,
+  "h": 820,
+  "fichier": "Gray389_-_Erector_spinae.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray389_-_Erector_spinae.png"
+ },
+ "carre_lombes": {
+  "src": "/dr/anatomie/img/carre_lombes.webp",
+  "w": 462,
+  "h": 476,
+  "fichier": "Quadratuslumborum.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Quadratuslumborum.png"
+ },
+ "grand_dorsal": {
+  "src": "/dr/anatomie/img/grand_dorsal.webp",
+  "w": 564,
+  "h": 820,
+  "fichier": "Latissimus.jpg",
+  "auteur": "Leo Testut",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Latissimus.jpg"
+ },
+ "trapeze": {
+  "src": "/dr/anatomie/img/trapeze.webp",
+  "w": 510,
+  "h": 504,
+  "fichier": "Trapezius.png",
+  "auteur": "Auteur inconnu",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trapezius.png"
+ },
+ "rhomboides": {
+  "src": "/dr/anatomie/img/rhomboides.webp",
+  "w": 520,
+  "h": 820,
+  "fichier": "Rhomboidei.PNG",
+  "auteur": "Mikael Häggström. When using this image in external works, it may be cited as: Häggström, Mikael (2014). \"Medical galler",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhomboidei.PNG"
+ },
+ "long_dos": {
+  "src": "/dr/anatomie/img/long_dos.webp",
+  "w": 435,
+  "h": 820,
+  "fichier": "Longissimus.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Longissimus.png"
+ },
+ "vertebres_thoraciques": {
+  "src": "/dr/anatomie/img/vertebres_thoraciques.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Thoracic_vertebrae_back5.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Thoracic_vertebrae_back5.png"
+ },
+ "omoplate": {
+  "src": "/dr/anatomie/img/omoplate.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Scapula - anterior view.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Scapula_-_anterior_view.png"
+ },
+ "grand_pectoral": {
+  "src": "/dr/anatomie/img/grand_pectoral.webp",
+  "w": 531,
+  "h": 650,
+  "fichier": "Gray410.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray410.png"
+ },
+ "dentele": {
+  "src": "/dr/anatomie/img/dentele.webp",
+  "w": 669,
+  "h": 820,
+  "fichier": "SerratusMagnus.jpg",
+  "auteur": "Leo Testut",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:SerratusMagnus.jpg"
+ },
+ "intercostaux": {
+  "src": "/dr/anatomie/img/intercostaux.webp",
+  "w": 391,
+  "h": 626,
+  "fichier": "Intercostal-muscle.jpg",
+  "auteur": "Henry Gray; modified by user:gautehuus",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Intercostal-muscle.jpg"
+ },
+ "diaphragme": {
+  "src": "/dr/anatomie/img/diaphragme.webp",
+  "w": 500,
+  "h": 442,
+  "fichier": "Diaphragm - 2.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Diaphragm_-_2.png"
+ },
+ "cotes": {
+  "src": "/dr/anatomie/img/cotes.webp",
+  "w": 494,
+  "h": 464,
+  "fichier": "Rib_cage.gif",
+  "auteur": "Mikael Häggström",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Rib_cage.gif"
+ },
+ "sternum": {
+  "src": "/dr/anatomie/img/sternum.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Sternum_composition.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Sternum_composition.png"
+ },
+ "deltoide": {
+  "src": "/dr/anatomie/img/deltoide.webp",
+  "w": 510,
+  "h": 502,
+  "fichier": "Deltoideus.png",
+  "auteur": "Original: sv:Användare:Chrizz",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Deltoideus.png"
+ },
+ "coiffe": {
+  "src": "/dr/anatomie/img/coiffe.webp",
+  "w": 500,
+  "h": 475,
+  "fichier": "Gray412.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray412.png"
+ },
+ "clavicule": {
+  "src": "/dr/anatomie/img/clavicule.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Clavicle_-_anterior_view.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Clavicle_-_anterior_view.png"
+ },
+ "biceps_brachial": {
+  "src": "/dr/anatomie/img/biceps_brachial.webp",
+  "w": 820,
+  "h": 725,
+  "fichier": "1120_Muscles_that_Move_the_Forearm_Humerus_Flex_Sin.png",
+  "auteur": "CFCF",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1120_Muscles_that_Move_the_Forearm_Humerus_Flex_Sin.png"
+ },
+ "brachial": {
+  "src": "/dr/anatomie/img/brachial.webp",
+  "w": 500,
+  "h": 485,
+  "fichier": "Brachialis.png",
+  "auteur": "Me",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Brachialis.png"
+ },
+ "triceps": {
+  "src": "/dr/anatomie/img/triceps.webp",
+  "w": 510,
+  "h": 514,
+  "fichier": "Triceps_brachii.png",
+  "auteur": "Auteur inconnu",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Triceps_brachii.png"
+ },
+ "humerus": {
+  "src": "/dr/anatomie/img/humerus.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Humerus_-_anterior_view.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Humerus_-_anterior_view.png"
+ },
+ "ulna": {
+  "src": "/dr/anatomie/img/ulna.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Ulna_-_anterior_view.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Ulna_-_anterior_view.png"
+ },
+ "ancone": {
+  "src": "/dr/anatomie/img/ancone.webp",
+  "w": 268,
+  "h": 820,
+  "fichier": "Musculusanconeus2.png",
+  "auteur": "Вершинин",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Musculusanconeus2.png"
+ },
+ "radius": {
+  "src": "/dr/anatomie/img/radius.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Radius_-_anterior_view2.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Radius_-_anterior_view2.png"
+ },
+ "flechisseurs_ab": {
+  "src": "/dr/anatomie/img/flechisseurs_ab.webp",
+  "w": 120,
+  "h": 370,
+  "fichier": "Musculusflexordigitorumsuperficialis.png",
+  "auteur": "Auteur inconnu",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Musculusflexordigitorumsuperficialis.png"
+ },
+ "main_os": {
+  "src": "/dr/anatomie/img/main_os.webp",
+  "w": 820,
+  "h": 686,
+  "fichier": "Hand-bones.jpg",
+  "auteur": "User:Raul654",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hand-bones.jpg"
+ },
+ "main_muscles": {
+  "src": "/dr/anatomie/img/main_muscles.webp",
+  "w": 820,
+  "h": 817,
+  "fichier": "Wrist_and_hand_deeper_palmar_dissection-en.svg",
+  "auteur": "Wilfredor",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wrist_and_hand_deeper_palmar_dissection-en.svg"
+ },
+ "sterno": {
+  "src": "/dr/anatomie/img/sterno.webp",
+  "w": 536,
+  "h": 568,
+  "fichier": "Sternocleidomastoideus.png",
+  "auteur": "Image:Gray385.png modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sternocleidomastoideus.png"
+ },
+ "nuque_muscles": {
+  "src": "/dr/anatomie/img/nuque_muscles.webp",
+  "w": 520,
+  "h": 820,
+  "fichier": "Musculus_splenius_capitis_marked.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Musculus_splenius_capitis_marked.png"
+ },
+ "cervicales": {
+  "src": "/dr/anatomie/img/cervicales.webp",
+  "w": 820,
+  "h": 820,
+  "fichier": "Cervical_vertebrae_lateral2.png",
+  "auteur": "Anatomography",
+  "licence": "CC BY-SA 2.1 jp",
+  "page": "https://commons.wikimedia.org/wiki/File:Cervical_vertebrae_lateral2.png"
+ },
+ "visage": {
+  "src": "/dr/anatomie/img/visage.webp",
+  "w": 620,
+  "h": 700,
+  "fichier": "Gray378.png",
+  "auteur": "Henry Vandyke Carter",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray378.png"
+ },
+ "crane": {
+  "src": "/dr/anatomie/img/crane.webp",
+  "w": 758,
+  "h": 820,
+  "fichier": "Human Skull Lateral View Unlabeled.jpg",
+  "auteur": "Andrewmeyerson",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Human_Skull_Lateral_View_Unlabeled.jpg"
+ },
+ "droit_femoral": {
+  "src": "/dr/anatomie/img/droit_femoral.webp",
+  "w": 276,
+  "h": 820,
+  "fichier": "Rectus femoris.png",
+  "auteur": "modified by Uwe Gille",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Rectus_femoris.png"
+ },
+ "biceps_femoral": {
+  "src": "/dr/anatomie/img/biceps_femoral.webp",
+  "w": 302,
+  "h": 820,
+  "fichier": "Biceps femoris muscle long head.PNG",
+  "auteur": "Mikael Häggström. When using this image in external works, it may be cited as: Häggström, Mikael (2014). \"Medical galler",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Biceps_femoris_muscle_long_head.PNG"
+ },
+ "semi_membraneux": {
+  "src": "/dr/anatomie/img/semi_membraneux.webp",
+  "w": 302,
+  "h": 820,
+  "fichier": "Semimembranosus muscle.PNG",
+  "auteur": "Mikael Häggström. When using this image in external works, it may be cited as: Häggström, Mikael (2014). \"Medical galler",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Semimembranosus_muscle.PNG"
+ },
+ "extenseurs_ab": {
+  "src": "/dr/anatomie/img/extenseurs_ab.webp",
+  "w": 268,
+  "h": 820,
+  "fichier": "Extensor digitorum muscle.png",
+  "auteur": "Mikael Häggström. When using this image in external works, it may be cited as: Häggström, Mikael (2014). \"Medical galler",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Extensor_digitorum_muscle.png"
+ }
+}

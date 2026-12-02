@@ -1,0 +1,23 @@
+# données personnelles : ne jamais les publier
+data/
+*.db
+*.db-*
+*.log
+.env
+acces.txt
+secret.txt
+
+# consignes du coach et conception : elles parlent de l'athlète
+CLAUDE.md
+docs/superpowers/
+
+# démo, sauvegardes locales
+demo/
+.superpowers/
+
+# Python et éditeur
+.venv/
+__pycache__/
+.pytest_cache/
+.idea/
+.claude/
