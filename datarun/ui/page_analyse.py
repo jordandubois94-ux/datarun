@@ -83,7 +83,7 @@ def build(conn_factory, today_fn) -> None:
                         o["yAxis"]["name"] = "m"
                         o["series"] = [
                             {"name": "Fait", "type": "bar", "data": [round(r.done_dplus) if r.start <= today else None
-                                                                     for r in rows], "color": theme.JONQUILLE,
+                                                                     for r in rows], "color": "#ff9a52",
                              "barWidth": "62%", "itemStyle": {"borderRadius": 5}},
                             {"name": "Objectif", "type": "line", "smooth": 0.35, "data": [round(r.target_dplus)
                                                                                             for r in rows],
@@ -109,7 +109,7 @@ def build(conn_factory, today_fn) -> None:
                         o["series"] = [{
                             "name": "Ratio", "type": "line", "data": [round(p.ratio, 2) if p.ratio else None for p in series],
                             "color": theme.OCRE, "symbol": "none", "connectNulls": False,
-                            "markArea": {"silent": True, "itemStyle": {"color": "rgba(31,122,52,.08)"},
+                            "markArea": {"silent": True, "itemStyle": {"color": "rgba(89,212,153,.09)"},
                                          "data": [[{"yAxis": 0.8}, {"yAxis": 1.3}]]},
                             "markLine": {"silent": True, "symbol": "none", "lineStyle": {"color": theme.BALISE,
                                                                                          "type": "solid"},

@@ -27,7 +27,7 @@ def render(conn, today_fn) -> None:
             ui.label("Barres : fait. Trait : ce que ton plan te fera descendre, tapis exclu.").classes("dr-muted dr-small")
             o = theme.echart_base()
             o["xAxis"]["data"] = [f"{s.debut:%d/%m}" for s in sem]
-            o["series"] = [{"name": "Fait", "type": "bar", "data": [round(s.fait) if s.debut <= today else None for s in sem], "color": theme.JONQUILLE, "barWidth": "58%",
+            o["series"] = [{"name": "Fait", "type": "bar", "data": [round(s.fait) if s.debut <= today else None for s in sem], "color": "#b59cff", "barWidth": "58%",
                             "itemStyle": {"borderRadius": 5}},
                            {"name": "Plan", "type": "line", "data": [round(s.prevu) if s.prevu is not None else None for s in sem], "color": theme.BRUME, "symbol": "none"}]
             ui.echart(o).classes("w-full mt-2").style("height:260px")

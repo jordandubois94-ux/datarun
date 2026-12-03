@@ -33,7 +33,7 @@ def ring(score: int) -> str:
     col = theme.JONQUILLE if score >= forme.MEDIUM else theme.MIEL if score >= forme.LOW else theme.BALISE
     r, c = 50, 314.16
     return (f'<div class="dr-ring" role="img" aria-label="Forme {score} sur 100"><svg viewBox="0 0 112 112">'
-            f'<circle cx="56" cy="56" r="{r}" stroke="#e8e8ed"/><circle cx="56" cy="56" r="{r}" stroke="{col}" stroke-linecap="round" '
+            f'<circle cx="56" cy="56" r="{r}" stroke="{theme.PISTE}"/><circle cx="56" cy="56" r="{r}" stroke="{col}" stroke-linecap="round" '
             f'stroke-dasharray="{c * score / 100:.1f} {c}"/></svg><b>{score}</b></div>')
 
 
@@ -108,7 +108,7 @@ def tech_body(conn, s: DoneSession) -> None:
         kmh = [round(60 / x.allure, 2) if x.allure else None for x in laps]
         o["yAxis"] = [{**o["yAxis"], "name": "km/h", "min": max(0, int(min(v for v in kmh if v) - 2))},
                       {"type": "value", "min": 100, "max": 210, "splitLine": {"show": False}, "axisLabel": {"color": theme.BRUME}}]
-        o["series"] = [{"name": "Vitesse (km/h)", "type": "bar", "data": kmh, "color": "#b5d4f3", "itemStyle": {"borderRadius": 4}},
+        o["series"] = [{"name": "Vitesse (km/h)", "type": "bar", "data": kmh, "color": "#2f638f", "itemStyle": {"borderRadius": 4}},
                        {"name": "Cardio", "type": "line", "yAxisIndex": 1, "data": [x.hr for x in laps], "color": theme.BALISE,
                         "symbol": "none", "smooth": 0.2}]
         ui.echart(o).classes("w-full").style("height:210px")
@@ -135,7 +135,7 @@ def _trend(title: str, sub: str, months, values, unit: str, d: int) -> None:
         o["grid"]["top"] = 22
         o["xAxis"]["data"] = months
         o["yAxis"].update({"min": round(min(known) - pad, d), "max": round(max(known) + pad, d), "splitNumber": 4})
-        o["series"] = [{"name": unit, "type": "line", "data": vals, "color": theme.JONQUILLE, "symbol": "circle", "symbolSize": 7, "connectNulls": True,
+        o["series"] = [{"name": unit, "type": "line", "data": vals, "color": {"Rendement": theme.SAPIN, "Cadence": "#b59cff", "Longueur de foulée": "#ff9a52"}.get(title, theme.JONQUILLE), "symbol": "circle", "symbolSize": 7, "connectNulls": True,
                         "lineStyle": {"width": 2.5}}]
         ui.echart(o).classes("w-full mt-2").style("height:200px")
 
@@ -261,10 +261,10 @@ def recovery_tab(conn, today: date) -> None:
     rhr = [nights[d].rhr if d in nights else None for d in days]
     known = [v for v in rhr if v] or [50]
     with ui.element("div").classes("dr-grid halves mt-4"):
-        chart("Score de forme", "Sur 100, les 4 dernières semaines.", [f.score if f else None for f in scores], "bar", 0, 100)
+        chart("Score de forme", "Sur 100, les 4 dernières semaines.", [f.score if f else None for f in scores], "bar", 0, 100, theme.SAPIN)
         chart("Sommeil", "Heures par nuit. Un trou : la montre n'était pas au poignet.",
-              [round(nights[d].sleep_min / 60, 1) if d in nights and nights[d].sleep_min else None for d in days], "bar", 0)
-        chart("Cardio de repos", "Il monte quand tu es fatigué ou que tu couves quelque chose.", rhr, "line", min(known) - 3, max(known) + 3)
+              [round(nights[d].sleep_min / 60, 1) if d in nights and nights[d].sleep_min else None for d in days], "bar", 0, None, "#b59cff")
+        chart("Cardio de repos", "Il monte quand tu es fatigué ou que tu couves quelque chose.", rhr, "line", min(known) - 3, max(known) + 3, theme.BALISE)
         chart("Body Battery au réveil", "Ta réserve d'énergie le matin, sur 100.",
               [nights[d].bb_wake if d in nights else None for d in days], "bar", 0, 100)
     with ui.expansion("Comment le score est calculé").classes("w-full dr-label mt-4"):

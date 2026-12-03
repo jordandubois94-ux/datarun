@@ -257,7 +257,7 @@ def build(conn_factory, today_fn) -> None:
                     with theme.panel():
                         with ui.row().classes("w-full justify-between items-start no-wrap"):
                             ui.label(p.nom).classes("dr-h")
-                            with ui.button(icon="more_horiz").props('flat dense round aria-label="Autres actions"'), ui.menu():
+                            with ui.button(icon="more_horiz", color=None).props('flat dense round aria-label="Autres actions"'), ui.menu():
                                 ui.menu_item("Modifier", on_click=lambda _=None, p=p: edit(p))
                                 ui.menu_item("Dupliquer", on_click=lambda _=None, p=p: copy(p))
                                 ui.menu_item("Supprimer", on_click=lambda _=None, p=p: ask_delete(p))

@@ -73,10 +73,18 @@ def build(conn_factory, today_fn) -> None:
                     ui.label(f"{k:.0f}").classes("dr-num n-m" + (" dr-balise" if ratio >= 1 else " dr-ocre"))
 
         @ui.refreshable
+        def count(n: int | None = None, total: int | None = None):
+            if n is None:
+                items = journal.list_checklist(conn)
+                n, total = sum(1 for i in items if i["done"]), len(items)
+            ui.label("Tout est prêt" if total and n == total else f"{n} sur {total} prêts").classes("dr-small mt-2 " + ("dr-sapin" if total and n == total else "dr-muted"))
+            ui.html(theme.meter(n, total), sanitize=False).classes("w-full mt-1")
+
+        @ui.refreshable
         def checklist():
             items = journal.list_checklist(conn)
             n_done = sum(1 for i in items if i["done"])
-            ui.label(f"{n_done} sur {len(items)} prêts").classes("dr-muted dr-small")
+            count(n_done, len(items))
             cat = None
             for it in items:
                 if it["category"] != cat:
@@ -84,7 +92,7 @@ def build(conn_factory, today_fn) -> None:
                     ui.label(cat).classes("dr-label mt-3")
                 with ui.row().classes("w-full items-center no-wrap"):
                     ui.checkbox(it["item"], value=bool(it["done"]),
-                                on_change=lambda e, i=it["id"]: journal.set_checked(conn, i, e.value)) \
+                                on_change=lambda e, i=it["id"]: (journal.set_checked(conn, i, e.value), count.refresh(None, None))) \
                         .props("dense").classes("grow")
                     ui.button(icon="close", on_click=lambda _=None, i=it["id"]: (
                         journal.delete_row(conn, "checklist", i), checklist.refresh())) \

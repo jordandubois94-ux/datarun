@@ -49,12 +49,12 @@ def _token(code: str, key: str) -> str:
 
 FORM = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>DATARUN · accès</title>
-<style>body{background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,system-ui,sans-serif;display:grid;
-place-items:center;min-height:100vh;margin:0}form{background:#fff;border-radius:20px;padding:30px;width:260px}
+<style>body{color-scheme:dark;background:#0b0c0e;color:#ececee;font-family:-apple-system,system-ui,sans-serif;display:grid;
+place-items:center;min-height:100vh;margin:0}form{background:#131417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);border-radius:16px;padding:30px;width:260px}
 h1{font-size:28px;letter-spacing:-.04em;margin:0 0 14px}label{font-size:15px}
-input{box-sizing:border-box;font-size:28px;width:100%;border:2px solid #d2d2d7;border-radius:12px;padding:8px 14px;margin-top:8px;letter-spacing:.25em}
-button{margin-top:12px;width:100%;border:0;border-radius:99px;background:#0071e3;color:#fff;padding:14px;font-size:16px;font-weight:600}
-p{color:#d70015}</style></head><body>
+input{box-sizing:border-box;font-size:28px;width:100%;background:#1b1c20;color:#fff;border:1px solid #3a3b41;border-radius:9px;padding:8px 14px;margin-top:8px;letter-spacing:.25em}
+button{margin-top:12px;width:100%;border:0;border-radius:9px;background:#ececee;color:#0b0c0e;padding:14px;font-size:16px;font-weight:600}
+p{color:#ffb3b0}</style></head><body>
 <form method="get" action="/acces"><h1>datarun</h1><label>Code d'accès (affiché sur le PC)</label>
 <input name="code" inputmode="numeric" autocomplete="off" autofocus>{err}<button>Entrer</button></form></body></html>"""
 

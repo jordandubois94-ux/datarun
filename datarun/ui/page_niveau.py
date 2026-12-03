@@ -60,7 +60,7 @@ def build(conn_factory, today_fn) -> None:
             with s["Profil"]:
                 with theme.panel():
                     ui.label("Ton profil pour finir 80 km en montagne").classes("dr-h2")
-                    ui.label("Barre bleue : aujourd'hui. Trait noir : il y a 3 mois.").classes("dr-muted dr-small mb-2")
+                    ui.label("Barre bleue : aujourd'hui. Trait blanc : il y a 3 mois.").classes("dr-muted dr-small mb-2")
                     for a in n.axes:
                         mark = f'<u style="left:{a.avant}%"></u>' if a.avant is not None else ""
                         ui.html(f'<div class="drn-axe"><div><b>{a.nom}</b><small>{html.escape(a.valeur)}</small></div>'

@@ -86,9 +86,9 @@ def build(conn_factory, today_fn) -> None:
 
             def qr(ip: str):
                 url = f"http://{ip}:{port}"
-                svg = segno.make(f"{url}/acces?code={access.access_code()}", error="m").svg_inline(scale=4, border=2, dark="#1d1d1f", light="#fff")
+                svg = segno.make(f"{url}/acces?code={access.access_code()}", error="m").svg_inline(scale=4, border=2, dark="#0b0c0e", light="#ececee")
                 with ui.row().classes("items-center gap-5 mt-3"):
-                    ui.html(svg, sanitize=False).style("line-height:0")
+                    ui.html(svg, sanitize=False).style("line-height:0;border-radius:12px;overflow:hidden")
                     with ui.column().classes("gap-1").style("min-width:180px;flex:1"):
                         ui.label("Scanne avec l'appareil photo du téléphone.").classes("dr-small")
                         ui.label(url.removeprefix("http://")).style("font-weight:600;overflow-wrap:anywhere")

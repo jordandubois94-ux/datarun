@@ -1,6 +1,7 @@
 """Page « Séances » : toutes les sorties (Garmin + saisies à la main), ressenti, ajout manuel."""
 from __future__ import annotations
 
+import html
 from datetime import date, datetime, time, timedelta
 
 from nicegui import ui
@@ -8,6 +9,10 @@ from nicegui import ui
 from datarun import adapt, analytics, bilan, journal, storage
 from datarun.models import DoneSession
 from datarun.ui import technique_view as tv, theme
+from datarun.ui.seance_dessin import duree, titre_court
+
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 SPORT_FR = {"course": "Course", "muscu": "Muscu", "natation": "Natation", "autre": "Autre"}
 ZONE_COLORS = theme.ZONES
@@ -98,7 +103,7 @@ def build(conn_factory, today_fn) -> None:
             manual = s.group_id < 0
             with ui.dialog() as dlg, ui.card().classes("p-5 gap-2").style("width:100%;max-width:640px"):
                 ui.label(f"{_type_label(conn, s)}, {s.day:%d/%m/%Y} à {s.start:%H:%M}").classes("dr-label")
-                ui.label(f"{s.duration_min:.0f} min" + (f", {s.distance_km:.1f} km" if s.distance_km else "")
+                ui.label(f"{s.duration_min:.0f} min" + (f", {theme.nb(s.distance_km, 1)} km" if s.distance_km else "")
                          + (f", {s.dplus_m:.0f} m D+" if s.dplus_m else "")).classes("dr-h")
                 with ui.column().classes("w-full gap-0"):
                     tv.bilan_body(bilan.make(conn, s))
@@ -135,16 +140,28 @@ def build(conn_factory, today_fn) -> None:
                         theme.btn("Supprimer", delete, "danger")
             dlg.open()
 
+        def row(s: DoneSession, p, m) -> str:
+            kind = _type_label(conn, s)
+            col = theme.SEANCE_COL.get(p.kind, theme.SAPIN) if p else {"course": theme.SAPIN, "muscu": theme.SEANCE_COL["muscu"], "natation": theme.SEANCE_COL["natation"]}.get(s.sport, theme.BRUME)
+            run_ = s.sport == "course" and s.distance_km
+            cells = [(duree(s.duration_min), "durée"), (f"{theme.nb(s.distance_km, 1)} km", "distance") if s.distance_km else None,
+                     (analytics.pace_str(s.duration_min / s.distance_km), "par km") if run_ else None, (f"{theme.nb(s.dplus_m)} m", "montée") if s.dplus_m else None]
+            vals = "".join(f'<span class="v">{v[0]}<small>{v[1]}</small></span>' if v else '<span class="v"></span>' for v in cells)
+            felt = (f"<b>Effort {m.rpe}/10</b>" if m and m.rpe else "") + (html.escape(m.feeling) if m and m.feeling else "")
+            sub = (f"{kind}, " if p else "") + f"{s.start:%H:%M}" + (", saisie à la main" if s.group_id < 0 else "")
+            return (f'<span class="d">{JOURS[s.day.weekday()][:3]}<b>{s.day.day}</b></span><span class="w" style="--k:{col}"><b>{html.escape(titre_court(p.title) if p else kind)}</b>'
+                    f'<small>{html.escape(sub)}</small><div>{zones_bar(s.hr_zone_min) if sum(s.hr_zone_min) > 0 else ""}</div></span>{vals}<span class="e">{felt}</span>')
+
         @ui.refreshable
         def stats():
             today = today_fn()
             first = today.replace(day=1)
             runs = [s for s in storage.get_done_sessions(conn, first, today) if s.sport == "course"]
             done, total = analytics.regularity(conn, today)
-            with ui.element("div").classes("dr-grid three"):
+            with ui.element("div").classes("dr-grid three drj-k"):
                 for big, small in (
-                        (f"{sum(s.distance_km for s in runs):.0f}", "km de course ce mois-ci"),
-                        (f"{sum(s.dplus_m for s in runs):.0f}", "mètres de D+ ce mois-ci"),
+                        (theme.nb(sum(s.distance_km for s in runs)), "km de course ce mois-ci"),
+                        (theme.nb(sum(s.dplus_m for s in runs)), "mètres de D+ ce mois-ci"),
                         (f"{done}/{total}" if total else "–", "séances du plan réalisées")):
                     with theme.panel():
                         ui.label(big).classes("dr-num n-l dr-ocre")
@@ -160,39 +177,26 @@ def build(conn_factory, today_fn) -> None:
             metas = journal.all_meta(conn)
             planned = {p.done_group_id: p for p in storage.get_planned(conn, today - timedelta(days=st["days"]), today)
                        if p.done_group_id}
-            with theme.panel():
-                if not sessions:
+            if not sessions:
+                with theme.panel():
                     ui.label("Aucune séance sur cette période.").classes("dr-h2")
                     ui.label("Synchronise Garmin depuis la page Aujourd'hui ou ajoute une séance à la main.") \
                         .classes("dr-muted dr-small mt-1")
-                for s in reversed(sessions):
-                    m = metas.get(s.group_id)
-                    p = planned.get(s.group_id)
-                    row = ui.element("div").classes("dr-row cursor-pointer")
-                    row.on("click", lambda _=None, s=s: detail(s))
-                    with row:
-                        with ui.column().classes("gap-0").style("min-width:58px"):
-                            ui.label(f"{s.day:%d/%m}").classes("dr-tab").style("font-weight:700")
-                            ui.label(f"{s.start:%H:%M}").classes("dr-faint dr-small dr-tab")
-                        with ui.column().classes("gap-1 grow").style("min-width:0"):
-                            title = _type_label(conn, s) + (f", prévu : {p.title}" if p else "")
-                            ui.label(title).classes("dr-h2 ellipsis")
-                            bits = [f"{s.duration_min:.0f} min"]
-                            if s.distance_km:
-                                bits.append(f"{s.distance_km:.1f} km")
-                            if s.dplus_m:
-                                bits.append(f"{s.dplus_m:.0f} m D+")
-                            if s.sport == "course" and s.distance_km:
-                                bits.append(f"{analytics.pace_str(s.duration_min / s.distance_km)}/km")
-                            ui.label(", ".join(bits)).classes("dr-muted dr-small")
-                            ui.html(zones_bar(s.hr_zone_min), sanitize=False).classes("w-full").style("max-width:340px")
-                        with ui.column().classes("gap-1 items-end"):
-                            if m and m.rpe:
-                                ui.html(theme.chip(f"Effort {m.rpe}/10"), sanitize=False)
-                            if m and m.feeling:
-                                ui.label(m.feeling).classes("dr-small dr-muted")
-                            if s.group_id < 0:
-                                ui.label("saisie").classes("dr-faint dr-small")
+                return
+            weeks: dict[date, list[DoneSession]] = {}
+            for s in reversed(sessions):
+                weeks.setdefault(s.day - timedelta(days=s.day.weekday()), []).append(s)
+            with ui.element("div").classes("drj"):
+                for ws, items in weeks.items():
+                    km, up = sum(s.distance_km for s in items if s.sport == "course"), sum(s.dplus_m for s in items)
+                    total = [duree(sum(s.duration_min for s in items))] + ([f"{theme.nb(km)} km de course"] if km else []) + ([f"{theme.nb(up)} m D+"] if up else [])
+                    ago = (today - timedelta(days=today.weekday()) - ws).days // 7
+                    name = {0: "Cette semaine", 1: "La semaine dernière"}.get(ago, f"Semaine du {ws.day} {MOIS[ws.month - 1]}" + (f" {ws.year}" if ws.year != today.year else ""))
+                    ui.html(f'<div class="drj-w">{name}<span>{", ".join(total)}</span></div>', sanitize=False)
+                    with ui.element("div").classes("dr-panel flush"):
+                        for s in items:
+                            ui.html(row(s, planned.get(s.group_id), metas.get(s.group_id)), sanitize=False, tag="button").props("type=button").classes("drj-r") \
+                                .on("click", lambda _=None, s=s: detail(s))
 
         with theme.page("Séances", "Mes séances", "Tout ce que tu as fait, synchronisé ou saisi à la main. "
                                                    "Touche une séance pour noter ton ressenti."):

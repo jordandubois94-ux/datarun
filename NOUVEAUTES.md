@@ -1,8 +1,17 @@
 # DATARUN — version 3 (2 décembre 2026)
 
-## Identité sobre
-Fond gris très clair, cartes blanches, texte presque noir, un seul bleu. Police du système sur iPhone et Mac, Inter ailleurs.
-Couleurs Python dans `datarun/ui/theme.py`, style dans `datarun/ui/static/style.css`. Version d'avant : `.superpowers/sauvegardes/avant-apple/`.
+## Habillage sombre, esprit Raycast
+Fond presque noir, surfaces étagées, filets fins, texte blanc cassé. Barre latérale avec toutes les pages sur ordinateur, barre du bas au
+téléphone. Une pastille de couleur par page (`PAGES_ICO`) et une couleur par type de séance (`SEANCE_COL`) dans `datarun/ui/theme.py`.
+Style dans `datarun/ui/static/style.css`. Version claire d'avant : `.superpowers/sauvegardes/avant-sombre/`.
+
+## Site plus vif
+- Accueil : la semaine se parcourt (clic sur un jour, flèches pour changer de semaine). La synchro ne redessine la page que s'il y a du nouveau.
+- Dessin d'une séance prévue (échauffement, efforts, récups) : `datarun/ui/seance_dessin.py`, utilisé sur l'accueil et dans le plan.
+- Plan : les 20 semaines en barres, un clic mène à la semaine. Débrief : courbe dans le résumé, flèches du clavier pour changer de séance.
+- Séances regroupées par semaine, avec totaux. Nombres écrits à la française (`theme.nb`).
+- Menu écrit dans la page et non par Vue, avec transitions entre pages (`theme.apply`, `theme.nav`) : il ne clignote plus.
+- Version d'avant : `.superpowers/sauvegardes/avant-peaufinage/`.
 
 ## Courses, forme, bilans, technique, sauvegardes
 - Courses (`/courses`), forme du matin et bilan sur l'accueil, Analyse en trois vues (Charge, Technique, Récupération).

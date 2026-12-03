@@ -7,7 +7,21 @@
   const day = (e) => e.target.closest?.(".dr-day[data-day]");
   const clear = () => document.querySelectorAll(".dr-day.drop").forEach((d) => d.classList.remove("drop"));
 
+  // vue d'ensemble : ouvre la phase et va à la semaine
+  function go(w) {
+    const p = document.querySelector(`.dr-s${w}`), ex = p?.closest(".q-expansion-item");
+    if (!p) return;
+    const closed = ex && !ex.classList.contains("q-expansion-item--expanded");
+    if (closed) ex.querySelector(".q-item").click();
+    setTimeout(() => {
+      p.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      p.classList.remove("flash"); void p.offsetWidth; p.classList.add("flash");
+    }, closed ? 340 : 0);
+  }
+
   document.addEventListener("click", (e) => {
+    const b = e.target.closest?.(".drv [data-w]");
+    if (b) return go(b.dataset.w);
     const s = e.target.closest?.(".dr-ses[data-id]");
     if (s) return window.emitEvent("dr_plan_open", { id: +s.dataset.id });
     const d = day(e);

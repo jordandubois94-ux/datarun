@@ -11,7 +11,7 @@ from datarun.config import DB_PATH
 from datarun.ui import theme
 from datarun.ui.page_course import date_fr
 
-PACE_COLORS = ["#d2d2d7", "#d5e3f0", "#9cc5ee", "#3d94e6", "#f0913a", "#d70015"]
+PACE_COLORS = ["#4a4b52", *theme.ZONES]
 JOUR = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
 TOOLTIP = """p => {
   const m = p[0].value[0], s = Math.round(m * 60), v = {};
@@ -62,6 +62,35 @@ def points(items: list[str], color: str) -> None:
     ui.html(f'<ul class="drd-list" style="--c:{color}">' + "".join(f"<li>{html.escape(x)}</li>" for x in items) + "</ul>", sanitize=False).classes("w-full")
 
 
+def mini(d: db.Debrief) -> str:
+    """Vitesse et cardio de toute la séance, sans axe : la forme se lit d'un coup d'œil, le détail est dans « Courbes »."""
+    c = d.courbe
+    W, H = 1000, 120
+    if not c or len(c.t) < 10 or not c.t[-1]:
+        return ""
+
+    def line(vals, lo, hi, smooth):
+        pts = []
+        for i, t in enumerate(c.t):
+            w = [v for v in vals[max(0, i - smooth):i + smooth + 1] if v is not None]
+            if w:
+                pts.append((t / c.t[-1] * W, H - 4 - min(max((sum(w) / len(w) - lo) / (hi - lo), 0), 1) * (H - 12)))
+        step = max(len(pts) // 500, 1)
+        return pts[::step] + pts[-1:]
+
+    speed, hr = sorted(v for v in c.v if v is not None), [v for v in c.hr if v]
+    if len(speed) < 10:
+        return ""
+    path = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in line(c.v, 0, max(speed[int(len(speed) * 0.99)] * 1.06, 1), 2))
+    bands = "".join(f'<rect x="{b.debut / c.t[-1] * W:.1f}" y="0" width="{b.sec / c.t[-1] * W:.1f}" height="{H}" fill="{theme.JONQUILLE}" opacity=".13"/>' for b in d.reps)
+    heart = f'<path class="h" d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in line(c.hr, min(hr) - 15, max(hr) + 4, 2))}"/>' if len(hr) > 10 else ""
+    return (f'<svg class="drd-mini" viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="Vitesse et cardio pendant la séance">'
+            f'<defs><linearGradient id="dr-mini" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{theme.JONQUILLE}" stop-opacity=".3"/>'
+            f'<stop offset="1" stop-color="{theme.JONQUILLE}" stop-opacity="0"/></linearGradient></defs>'
+            f'{bands}<path d="{path}L{W} {H}L0 {H}Z" fill="url(#dr-mini)"/>{heart}<path class="l" d="{path}"/></svg>'
+            f'<div class="dr-legend mt-2"><b><i style="background:{theme.JONQUILLE}"></i>vitesse</b>' + (f'<b><i style="background:{theme.BALISE}"></i>cardio</b>' if heart else "") + "</div>")
+
+
 def curves(d: db.Debrief) -> None:
     """Vitesse, cardio, cadence et altitude sur le même axe de temps."""
     c = d.courbe
@@ -77,7 +106,7 @@ def curves(d: db.Debrief) -> None:
         return out
 
     rows = [("Vitesse", "km/h", data(c.v, 1), theme.JONQUILLE, 170), ("Cardio", "bpm", data(c.hr), theme.BALISE, 170),
-            ("Cadence", "pas/min", data([v if v and v > 100 else None for v in c.cad]), "#6e6e73", 90), ("Altitude", "m", data(c.alt), "#a1a1a6", 80)]
+            ("Cadence", "pas/min", data([v if v and v > 100 else None for v in c.cad]), "#b59cff", 90), ("Altitude", "m", data(c.alt), "#8b8c93", 80)]
     rows = [r for r in rows if sum(v is not None for _, v in r[2]) > 5]
     top, grids, xs, ys, series = 30, [], [], [], []
     for i, (name, unit, dat, col, h) in enumerate(rows):
@@ -90,31 +119,31 @@ def curves(d: db.Debrief) -> None:
         lo = 0 if name == "Vitesse" else int(min(known) // 10 * 10)
         ys.append({"type": "value", "gridIndex": i, "min": lo, "max": int(-(-max(known) // (2 if name == "Vitesse" else 10)) * (2 if name == "Vitesse" else 10)),
                    "name": f"{name} ({unit})", "nameLocation": "end", "nameTextStyle": {"align": "left", "padding": [0, 0, 0, -40], "color": theme.LICHEN, "fontWeight": 600},
-                   "splitNumber": 4 if h > 100 else 2, "splitLine": {"lineStyle": {"color": "#ececef"}}, "axisLabel": {"color": theme.BRUME, "fontSize": 12}})
+                   "splitNumber": 4 if h > 100 else 2, "splitLine": {"lineStyle": {"color": theme.GRILLE}}, "axisLabel": {"color": theme.BRUME, "fontSize": 12}})
         s = {"name": name, "type": "line", "xAxisIndex": i, "yAxisIndex": i, "data": dat, "color": col, "symbol": "none", "lineStyle": {"width": 1.8},
              "sampling": "lttb"}
         if name == "Altitude":
             s["areaStyle"] = {"opacity": 0.25}
         marks = []
         if name == "Vitesse" and d.reps:
-            marks = [[{"xAxis": round(b.debut / 60, 3), "itemStyle": {"color": "rgba(0,113,227,.10)"}}, {"xAxis": round((b.debut + b.sec) / 60, 3)}] for b in d.reps]
+            marks = [[{"xAxis": round(b.debut / 60, 3), "itemStyle": {"color": "rgba(87,182,255,.13)"}}, {"xAxis": round((b.debut + b.sec) / 60, 3)}] for b in d.reps]
         if name == "Cardio" and d.zones[0][1]:
             for k, (_, a, b, _m) in enumerate(d.zones):
                 marks.append([{"yAxis": a, "itemStyle": {"color": theme.ZONES[k], "opacity": 0.16}}, {"yAxis": b + 1 if b else 260}])
         if marks:
             s["markArea"] = {"silent": True, "data": marks}
         if len(c.parts) > 1:
-            s["markLine"] = {"silent": True, "symbol": "none", "label": {"show": False}, "lineStyle": {"color": "#a1a1a6", "type": "dashed"},
+            s["markLine"] = {"silent": True, "symbol": "none", "label": {"show": False}, "lineStyle": {"color": "#8b8c93", "type": "dashed"},
                              "data": [{"xAxis": round(p / 60, 3)} for p in c.parts[1:]]}
         series.append(s)
     idx = list(range(len(rows)))
     ui.echart({
         "backgroundColor": "transparent", "animation": False, "textStyle": {"fontFamily": theme.FONT, "color": theme.BRUME},
-        "grid": grids, "xAxis": xs, "yAxis": ys, "series": series, "axisPointer": {"link": [{"xAxisIndex": "all"}], "lineStyle": {"color": "#6e6e73"}},
-        "tooltip": {"trigger": "axis", "backgroundColor": "#ffffff", "borderWidth": 0, "padding": [10, 14], "extraCssText": "box-shadow:0 4px 20px rgba(0,0,0,.14);border-radius:12px",
+        "grid": grids, "xAxis": xs, "yAxis": ys, "series": series, "axisPointer": {"link": [{"xAxisIndex": "all"}], "lineStyle": {"color": "#8b8c93"}},
+        "tooltip": {"trigger": "axis", "backgroundColor": "#1f2024", "borderWidth": 1, "borderColor": "#3a3b41", "padding": [10, 14], "extraCssText": "box-shadow:0 14px 40px rgba(0,0,0,.6);border-radius:10px",
                     "textStyle": {"color": theme.LICHEN, "fontFamily": theme.FONT}, ":formatter": TOOLTIP},
-        "dataZoom": [{"type": "slider", "xAxisIndex": idx, "top": top + 2, "height": 22, "showDetail": False, "borderColor": "transparent", "backgroundColor": "#f5f5f7",
-                      "fillerColor": "rgba(0,113,227,.12)", "handleStyle": {"color": theme.JONQUILLE}, "showDataShadow": False}],
+        "dataZoom": [{"type": "slider", "xAxisIndex": idx, "top": top + 2, "height": 22, "showDetail": False, "borderColor": "transparent", "backgroundColor": "#1b1c20",
+                      "fillerColor": "rgba(87,182,255,.16)", "handleStyle": {"color": theme.JONQUILLE}, "showDataShadow": False}],
     }).classes("w-full mt-2").style(f"height:{top + 30}px")
 
 
@@ -128,7 +157,7 @@ def rep_panel(d: db.Debrief) -> None:
         kmh = [round(b.kmh, 2) for b in d.reps]
         hr = [round(b.hr) if b.hr else None for b in d.reps]
         o["yAxis"] = [{**o["yAxis"], "name": "km/h", "min": int(min(kmh) - 2), "max": int(max(kmh) + 1.5)}]
-        o["series"] = [{"name": "Vitesse", "type": "bar", "data": kmh, "color": "#9cc5ee", "itemStyle": {"borderRadius": 5}, "barMaxWidth": 46,
+        o["series"] = [{"name": "Vitesse", "type": "bar", "data": kmh, "color": "#2f638f", "itemStyle": {"borderRadius": 5}, "barMaxWidth": 46,
                         "label": {"show": len(kmh) <= 12, "position": "insideBottom", "color": theme.LICHEN, "fontSize": 12, ":formatter": "p => String(p.value.toFixed(1)).replace('.', ',')"}}]
         if any(hr):
             known = [v for v in hr if v]
@@ -184,16 +213,16 @@ def trace(c: db.Courbe) -> str:
     xy = [((x - min(xs)) * s + 12, (y - min(ys)) * s + 12) for x, y in zip(xs, ys)]
     v = sorted(p[2] for p in pts)
     q = [v[int(len(v) * z)] for z in (0.25, 0.5, 0.75)]
-    cols = ["#c7d9ec", "#8fbdec", "#3d94e6", "#004a99"]
+    cols = ["#2d4a63", "#3d7fb4", "#57b6ff", "#d9f0ff"]
     groups: dict[int, list[str]] = {0: [], 1: [], 2: [], 3: []}
     for i in range(len(xy) - 1):
         if pts[i + 1][3] - pts[i][3] < 60:
             (a, b), (x, y) = xy[i], xy[i + 1]
             groups[sum(pts[i][2] > z for z in q)].append(f"M{a:.1f} {b:.1f}L{x:.1f} {y:.1f}")
     paths = "".join(f'<path d="{"".join(g)}" stroke="{cols[i]}"/>' for i, g in groups.items())
-    return (f'<svg class="drd-trace" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Tracé de la séance, plus foncé quand tu vas plus vite">'
+    return (f'<svg class="drd-trace" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Tracé de la séance, plus clair quand tu vas plus vite">'
             f'<g fill="none" stroke-width="3.2" stroke-linecap="round">{paths}</g>'
-            f'<circle cx="{xy[0][0]:.1f}" cy="{xy[0][1]:.1f}" r="6" fill="#1d1d1f" stroke="#fff" stroke-width="2"/></svg>')
+            f'<circle cx="{xy[0][0]:.1f}" cy="{xy[0][1]:.1f}" r="6" fill="#ff5f57" stroke="#fff" stroke-width="2"/></svg>')
 
 
 def compare_text(d: db.Debrief) -> str:
@@ -272,6 +301,8 @@ def build(conn_factory, today_fn) -> None:
                     with theme.panel():
                         ui.label("L'analyse du coach").classes("dr-label")
                         ui.label(d.verdict).classes("drd-verdict mt-2")
+                        if art := mini(d):
+                            ui.html(art, sanitize=False).classes("w-full mt-4")
                         if d.bien:
                             ui.label("Ce qu'on voit").classes("dr-h2 mt-5")
                             points(d.bien, theme.SAPIN)
@@ -344,7 +375,7 @@ def build(conn_factory, today_fn) -> None:
                     if d.courbe and (svg := trace(d.courbe)):
                         with theme.panel():
                             ui.label("Le tracé").classes("dr-h2")
-                            ui.label("Plus c'est foncé, plus tu vas vite. Point noir : départ.").classes("dr-muted dr-small mb-3")
+                            ui.label("Plus c'est clair, plus tu vas vite. Point rouge : départ.").classes("dr-muted dr-small mb-3")
                             ui.html(svg, sanitize=False).classes("w-full")
                 if len(d.comparables) <= 1 and not d.courbe:
                     ui.label("Pas encore de séance semblable à comparer.").classes("dr-muted")

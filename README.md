@@ -4,7 +4,7 @@
 
 Il tourne chez moi. Mes données restent sur mon ordinateur, il n'y a ni compte à créer ni abonnement.
 
-![Le débrief d'une séance](docs/captures/debrief.jpg)
+![La page d'accueil](docs/captures/accueil.jpg)
 
 > Toutes les captures montrent un coureur inventé (`tools/demo.py`), pas mes vraies données.
 
@@ -13,6 +13,9 @@ Il tourne chez moi. Mes données restent sur mon ordinateur, il n'y a ni compte 
 Je cours vite sur le plat. Mais un 80 km en montagne demande autre chose : du volume, de la pente, des descentes, et surtout de ne pas se blesser. Je voulais un outil qui réunisse un **coach** (quoi faire aujourd'hui) et un **datacoach** (ce que disent mes chiffres), qui s'adapte à ma vie et qui explique ses décisions.
 
 ## Ce qu'il fait
+
+### Ma journée d'un coup d'œil
+La semaine se parcourt jour par jour. Chaque séance de course au contenu connu est dessinée, échauffement, efforts et récups, avec le repère à tenir. Tout est sombre, au clavier comme à la souris (`Ctrl K` pour chercher ou agir).
 
 ### Un programme de 20 semaines qui s'adapte
 - Il tient compte de mes séances de club, de mes jours disponibles et du terrain que j'ai sous la main.
@@ -23,6 +26,8 @@ Je cours vite sur le plat. Mais un 80 km en montagne demande autre chose : du vo
 
 ### Un débrief après chaque séance
 Courbes de vitesse, cardio, cadence et altitude, répétitions reconnues toutes seules, temps par zone, comparaison avec les séances semblables, et un commentaire clair : ce qui va, ce qui est à travailler, la suite.
+
+![Le débrief d'une séance](docs/captures/debrief.jpg)
 
 ![Les courbes](docs/captures/courbes.jpg)
 

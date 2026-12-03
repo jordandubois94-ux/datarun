@@ -8,11 +8,11 @@ from datarun import course_profile as cp, forecast, race_plan as rp
 from datarun.config import RACE_DATE, RACE_LIMIT_H, RACE_NAME, RACE_PLACE
 
 CSS = """
-*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#1d1d1f;font:14px/1.4 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
-.bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;background:rgba(245,245,247,.94);z-index:2}
-.bar a,.bar button{font:500 15px inherit;font-family:inherit;border:0;border-radius:99px;padding:10px 17px;background:#e8e8ed;color:#1d1d1f;text-decoration:none;cursor:pointer}
-.bar .on{background:#1d1d1f;color:#fff}.bar .go{background:#0071e3;color:#fff}
-.sheet{background:#fff;max-width:820px;margin:8px auto 40px;padding:28px 30px;border-radius:16px}
+*{box-sizing:border-box}body{margin:0;background:#0b0c0e;color:#1d1d1f;font:14px/1.4 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;background:rgba(11,12,14,.94);z-index:2}
+.bar a,.bar button{font:500 15px inherit;font-family:inherit;border:0;border-radius:9px;padding:9px 14px;background:#1b1c20;color:#ececee;text-decoration:none;cursor:pointer}
+.bar .on{background:#3a3c43;color:#fff}.bar .go{background:#ececee;color:#0b0c0e}
+.sheet{background:#f1f1ef;max-width:820px;margin:8px auto 40px;padding:28px 30px;border-radius:16px}
 h1{font-size:26px;letter-spacing:-.025em;margin:0 0 2px}h2{font-size:16px;margin:20px 0 6px}p{margin:4px 0}.g{color:#6e6e73}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:500;color:#6e6e73;font-size:12px;padding:4px 8px 4px 0}
 td{border-top:1px solid #d2d2d7;padding:8px 8px 8px 0;vertical-align:top}td b{font-size:16px;white-space:nowrap}.s{font-size:12.5px;color:#424245}.warn{color:#b0000f;font-weight:600}
@@ -20,7 +20,7 @@ td{border-top:1px solid #d2d2d7;padding:8px 8px 8px 0;vertical-align:top}td b{fo
 .line{display:inline-block;min-width:150px;border-bottom:1px solid #86868b}
 ul{margin:4px 0;padding-left:18px}.poche .sheet{max-width:400px;padding:16px 18px}.poche td{padding:5px 6px 5px 0}.poche h1{font-size:18px}
 @media screen and (max-width:640px){.sheet{padding:18px 16px;margin:0 8px 30px}.hide{display:none}.moi thead{display:none}.moi tr{display:grid;grid-template-columns:48px 62px 1fr;border-top:1px solid #d2d2d7;padding:10px 0}.moi td{border:0;padding:0 6px 0 0}.moi td.food{grid-column:3;width:auto!important;padding-top:5px}}
-@page{size:A4;margin:11mm}@media print{body{background:#fff;font-size:12px}.bar{display:none}.sheet{margin:0;padding:0;max-width:none;border-radius:0}.poche .sheet{width:88mm;max-width:88mm;border:1px dashed #86868b;padding:4mm}
+@page{size:A4;margin:11mm}@media print{body{background:#fff;font-size:12px}.bar{display:none}.sheet{background:#fff;margin:0;padding:0;max-width:none;border-radius:0}.poche .sheet{width:88mm;max-width:88mm;border:1px dashed #86868b;padding:4mm}
 tr,li{break-inside:avoid}.moi{font-size:11px;line-height:1.3}.moi td{padding:4px 7px 4px 0}.moi td b{font-size:13px}.moi .s{font-size:10.2px}.moi h1{font-size:20px}.moi h2{margin:9px 0 3px;font-size:13px}.moi ul,.moi p{margin:2px 0}.hide{display:table-cell}}
 """
 

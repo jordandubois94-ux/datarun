@@ -100,11 +100,11 @@ export async function mount(elId, opts = {}) {
       float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
         return mix(mix(hs(i), hs(i+vec2(1,0)), f.x), mix(hs(i+vec2(0,1)), hs(i+vec2(1,1)), f.x), f.y); }
     ` .replace(/\bhalf\b/g, "halfSize") + sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>
-      gl_FragColor.rgb = pow(gl_FragColor.rgb, vec3(0.74)) * vec3(1.04, 1.06, 0.97);
+      gl_FragColor.rgb = pow(gl_FragColor.rgb, vec3(0.80)) * vec3(0.80, 0.86, 0.90);
       // brume de vallée, qui dérive lentement
       float m = ns(vW.xz * 0.55 + vec2(time * 0.02, 0.0)) * 0.6 + ns(vW.xz * 1.7 - vec2(time * 0.03, time * 0.01)) * 0.4;
       float fogV = smoothstep(0.42, 0.0, vW.y) * smoothstep(0.35, 0.85, m) * 0.55;
-      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.90, 0.94, 0.94), fogV);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.36, 0.43, 0.50), fogV);
       // bords fondus, irréguliers : pas de plateau rectangulaire
       vec2 q = abs(vW.xz) / halfSize;
       float edge = length(pow(q, vec2(3.0))) + (ns(vW.xz * 0.8) - 0.5) * 0.28;
@@ -244,29 +244,29 @@ export async function mount(elId, opts = {}) {
       pctx.closePath();
     };
     path();
-    pctx.fillStyle = "#c7c7cc";
+    pctx.fillStyle = "#2d2f35";
     pctx.fill();
     pctx.save();
     pctx.beginPath();
     pctx.rect(0, 0, (km / data.km) * w, h);
     pctx.clip();
     path();
-    pctx.fillStyle = "#0071e3";
+    pctx.fillStyle = "#ff5f57";
     pctx.fill();
     pctx.restore();
-    pctx.fillStyle = "#6e6e73";
+    pctx.fillStyle = "#a0a1a7";
     pctx.font = "500 11px -apple-system, Inter, sans-serif";
     for (let k = 0; k <= data.km; k += w < 480 ? 20 : 10) {
       pctx.textAlign = k === 0 ? "left" : k >= data.km ? "right" : "center";
       pctx.fillText(k ? `${k}` : "0 km", (k / data.km) * w, h - 4);
     }
     const i = Math.round((km / data.km) * (N - 1));
-    pctx.strokeStyle = "#1d1d1f";
+    pctx.strokeStyle = "#ececee";
     pctx.lineWidth = 2;
     pctx.beginPath(); pctx.moveTo(px(i), py(alt[i])); pctx.lineTo(px(i), h - 18); pctx.stroke();
-    pctx.fillStyle = "#1d1d1f";
+    pctx.fillStyle = "#ececee";
     pctx.beginPath(); pctx.arc(px(i), py(alt[i]), 6, 0, 7); pctx.fill();
-    pctx.fillStyle = "#fff";
+    pctx.fillStyle = "#0b0c0e";
     pctx.beginPath(); pctx.arc(px(i), py(alt[i]), 2.5, 0, 7); pctx.fill();
   }
   const fr = (v, d = 0) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });

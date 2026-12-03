@@ -1,7 +1,7 @@
-"""Identité sobre : fond gris très clair, cartes blanches, encre presque noire, un seul bleu pour agir et pour les données.
+"""Habillage sombre, esprit palette de commandes : fond presque noir, surfaces étagées, filets fins.
 
-Le rouge et le vert ne servent qu'à dire « attention » et « fait ». Police du système sur iPhone et Mac, Inter ailleurs (embarquée
-dans static/fonts). La feuille de style est dans static/style.css.
+Bleu pour les données et les liens, vert « fait », jaune « prudence », rouge « danger ». Chaque page a sa pastille colorée (PAGES_ICO).
+Police Inter, embarquée dans static/fonts. La feuille de style est dans static/style.css.
 """
 from __future__ import annotations
 
@@ -12,16 +12,17 @@ from pathlib import Path
 from nicegui import ui
 
 # Noms historiques (utilisés par les pages).
-NUIT, ARDOISE, ARDOISE_2, COURBE = "#ffffff", "#ffffff", "#f5f5f7", "#d2d2d7"
-LICHEN, BRUME, ECORCE = "#1d1d1f", "#6e6e73", "#6e6e73"
-OCRE, BALISE, SAPIN, MIEL = "#0071e3", "#d70015", "#1f7a34", "#a35200"
-JONQUILLE, MYRTILLE = "#0071e3", "#0071e3"
-ZONES = ["#d5e3f0", "#9cc5ee", "#3d94e6", "#f0913a", "#d70015"]      # cardio, de très facile à maximal
+NUIT, ARDOISE, ARDOISE_2, COURBE = "#0b0c0e", "#131417", "#1b1c20", "#3a3b41"
+LICHEN, BRUME, ECORCE = "#ececee", "#a0a1a7", "#6f7077"
+OCRE, BALISE, SAPIN, MIEL = "#57b6ff", "#ff6b6b", "#59d499", "#ffc24b"
+JONQUILLE, MYRTILLE, FEU = "#57b6ff", "#57b6ff", "#ff5f57"
+GRILLE, PISTE = "#222328", "#26272c"                                  # lignes des graphiques, fond des jauges
+ZONES = ["#5d7691", "#57b6ff", "#59d499", "#ffc24b", "#ff6b6b"]      # cardio, de très facile à maximal
 
 INTENSITY_FR = {"facile": "facile", "modere": "modéré", "dur": "dur", "course": "course"}
-LEVEL_COLOR = {"vert": SAPIN, "jaune": MIEL, "orange": "#b84300", "rouge": BALISE}
+LEVEL_COLOR = {"vert": SAPIN, "jaune": MIEL, "orange": "#ff9a52", "rouge": BALISE}
 
-FONT = "-apple-system, BlinkMacSystemFont, Inter, sans-serif"
+FONT = "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
 STYLE = Path(__file__).parent / "static" / "style.css"
 
 
@@ -47,6 +48,11 @@ _ICONS = {
     "parcours": '<path d="M2.500 19c3-2 4.500-11 7-11s2.600 5 4.200 5 2-3 3.400-3c1.900 0 2.900 5.500 4.400 9"/>',
     "analyse": '<path d="M4 20v-6M10 20V8M16 20v-8M21 20V4"/>',
     "course": '<path d="M6 21V4c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',
+    "montre": '<rect x="6.500" y="6.500" width="11" height="11" rx="3"/><path d="M9 6.500 9.700 3h4.600l.7 3.500M9 17.500l.7 3.500h4.600l.7-3.500M12 10v2.300l1.500 1"/>',
+    "niveau": '<path d="M3.500 17 9 11.500l3.500 3.500 8-8M15 7h5.500v5.500"/>',
+    "technique": '<circle cx="12" cy="13.500" r="7"/><path d="M12 13.500V9.500M9.500 3h5M12 3v3.500M17.800 7.200l1.400-1.400"/>',
+    "charge": '<path d="M4 17.500a8.500 8.500 0 1 1 16 0M12 15l4-5"/>',
+    "lune": '<path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/>',
     "debrief": '<path d="M2.500 13h3.500l2.500-7 4 13 3-9 1.500 3h4.500"/>',
     "courses": '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5.500H4.500c0 3 1.300 4.500 3.700 4.700M16 5.500h3.500c0 3-1.300 4.500-3.700 4.700M12 13v4M8.500 20h7"/>',
     "materiel": '<path d="M3 15.500V9c2 1.500 4 1 5-1 2 3 5 5 9 5.500 2.500.3 4 1.500 4 3.500 0 1-.7 1.500-1.500 1.500h-14'
@@ -75,27 +81,56 @@ HUBS = [
 
 
 def apply() -> None:
-    ui.dark_mode(False)
-    ui.colors(primary=MYRTILLE, secondary=SAPIN, accent=JONQUILLE, dark=LICHEN, positive=SAPIN, negative=BALISE,
+    ui.dark_mode(True)
+    ui.colors(primary=MYRTILLE, secondary=SAPIN, accent=JONQUILLE, dark="#17181b", dark_page=NUIT, positive=SAPIN, negative=BALISE,
               warning=MIEL)
     v = int(STYLE.stat().st_mtime)
     ui.add_head_html(
-        '<meta name="theme-color" content="#f5f5f7"><link rel="manifest" href="/manifest.webmanifest">'
+        '<meta name="theme-color" content="#0b0c0e"><link rel="manifest" href="/manifest.webmanifest">'
         '<link rel="apple-touch-icon" href="/dr/icones/icone-180.png"><meta name="mobile-web-app-capable" content="yes">'
         '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DATARUN">'
-        '<meta name="apple-mobile-web-app-status-bar-style" content="default">'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black"><script>document.documentElement.classList.add("dr-in")</script>'
         '<link rel="preload" href="/dr/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>'
-        f'<link rel="stylesheet" href="/dr/style.css?v={v}">')
+        f'<link rel="stylesheet" href="/dr/style.css?v={v}">'
+        '<link rel="expect" href="#dr-menu-lu" blocking="render">'                     # première image : pas avant d'avoir lu le menu
+        "<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>"
+        # au moment où l'on appuie sur un lien du menu, la page suivante part déjà (navigateurs qui savent le faire)
+        '<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".dr-side a, .dr-nav a, .dr-tabs a"},"eagerness":"conservative"}]}</script>')
+
+
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#ff5f57"/><path d="M0 24c5-3 7-13 11-13s4 6 7 6 3-4 5-4c4 0 5 7 9 9v12H0z" fill="#160606"/>'
+        '<circle cx="22" cy="7.500" r="2.300" fill="#fff"/></svg>')
+_R, _O, _J, _V, _B, _P, _M = "#ff6b6b", "#ff9a52", "#ffc24b", "#59d499", "#57b6ff", "#b59cff", "#ff86c8"
+# page : (icône, couleur). La couleur aide à retrouver une page d'un coup d'œil, dans le menu et dans la recherche.
+PAGES_ICO = {"Aujourd'hui": ("jour", _O), "Coach": ("coach", _P), "Plan": ("plan", _R), "Débrief": ("debrief", _B), "Séances": ("journal", _V), "Montre": ("montre", _J),
+             "Muscu": ("renfo", _M), "Mon niveau": ("niveau", _V), "Technique": ("technique", _B), "Charge": ("charge", _O), "Récupération": ("lune", _P),
+             "Courses": ("courses", _J), "Parcours": ("parcours", _V), "Jour de course": ("course", _R), "Matériel": ("materiel", _B), "Corps": ("sante", _M), "Réglages": ("reglages", "#a0a1a7")}
+
+
+# couleur d'une séance dans le plan, par famille
+SEANCE_COL = {"footing": _V, "recup": _V, "cotes": _R, "seuil_montee": _R, "tapis_incline": _O, "sortie_dplus": _O, "sortie_longue": _B, "muscu": _M, "club": _P, "course": _J, "natation": "#4fd1c5"}
+SEANCE_LEG = (("Facile", _V), ("Club", _P), ("Côtes et seuil", _R), ("Montée", _O), ("Sortie longue", _B), ("Muscu", _M), ("Course", _J))
+
+
+def tile(page_name: str) -> str:
+    ic, col = PAGES_ICO[page_name]
+    return f'<span class="dr-tile" style="--c:{col}">{icon(ic)}</span>'
 
 
 def nav(active: str) -> None:
-    items = ""
+    """Ordinateur : toutes les pages dans la barre latérale. Téléphone : les rubriques en bas, les pages en onglets en haut."""
+    def item(name: str, url: str, p: str) -> str:
+        return f'<a class="it{" on" if p == active else ""}" href="{url}"{" aria-current=page" if p == active else ""}>{tile(p)}{name}</a>'
+
+    side = "".join((f"<h2>{name}</h2>" if len(tabs) > 1 else "<h2>Santé</h2>") + "".join(item(*x) for x in tabs) for name, _, tabs in HUBS)
+    bar = ""
     for name, ic, tabs in HUBS:
         on = any(p == active for *_, p in tabs)
-        items += f'<a href="{tabs[0][1]}" class="{"on" if on else ""}"{" aria-current=page" if on else ""}>{icon(ic)}<span>{name}</span></a>'
-    ui.html(f'<nav class="dr-nav" aria-label="Navigation"><a class="dr-brand" href="/">datarun</a>{items}'
-            f'<button type="button" class="dr-find desk" data-search>{icon("loupe")}<span>Rechercher</span><kbd>Ctrl K</kbd></button>'
-            f'<a class="desk gear{" on" if active == "Réglages" else ""}" href="/reglages" aria-label="Réglages" title="Réglages">{icon("reglages")}</a></nav>', sanitize=False)
+        bar += f'<a href="{tabs[0][1]}" class="{"on" if on else ""}"{" aria-current=page" if on else ""}>{icon(ic)}<span>{name}</span></a>'
+    # écrit dans la page elle-même, pas par Vue : le menu est là dès la première image et ne clignote pas d'une page à l'autre
+    ui.add_body_html(f'<aside class="dr-side" aria-label="Menu"><a class="dr-brand" href="/">{LOGO}datarun</a>'
+            f'<button type="button" class="dr-find" data-search>{icon("loupe")}<span>Rechercher</span><kbd>Ctrl K</kbd></button>{side}'
+            f'<div class="end">{item("Réglages", "/reglages", "Réglages")}</div></aside><nav class="dr-nav" aria-label="Navigation">{bar}</nav><i id="dr-menu-lu" hidden></i>')
 
 
 def _top(active: str) -> None:
@@ -111,7 +146,8 @@ def _top(active: str) -> None:
     name = next((n for h in HUBS for n, _, p in h[2] if p == active), active)
     parent = hub[2][0] if hub and hub[2][0][2] != active else HUBS[0][2][0]
     v = int((STYLE.parent / "nav.js").stat().st_mtime)
-    ui.add_body_html(f"<script>window.DR_PAGE = {json.dumps({'nom': name, 'parent': [parent[1], parent[0]]}, ensure_ascii=False)}</script>"
+    tiles = {u: tile(p) for h in HUBS for _, u, p in h[2]} | {"/reglages": tile("Réglages")}
+    ui.add_body_html(f"<script>window.DR_PAGE = {json.dumps({'nom': name, 'parent': [parent[1], parent[0]], 'tuiles': tiles}, ensure_ascii=False)}</script>"
                      f'<script src="/dr/nav.js?v={v}" defer></script>')
 
 
@@ -162,8 +198,16 @@ def chip(text: str, color: str | None = None) -> str:
     return f'<span class="dr-chip">{dot}{text}</span>'
 
 
+def nb(v: float, d: int = 0) -> str:
+    """Nombre écrit à la française : 1 395 ou 7,5."""
+    return f"{v:,.{d}f}".replace(",", "\u00a0").replace(".", ",")
+
+
 def btn(text: str, on_click=None, kind: str = "") -> ui.button:
     return ui.button(text, on_click=on_click, color=None).props("unelevated no-caps").classes(f"dr-btn {kind}")
+
+
+_NB_FR = "v => v == null || v === '-' ? '–' : Number(v).toLocaleString('fr-FR')"          # 4 000 et 7,5, pas 4,000 et 7.5
 
 
 def echart_base() -> dict:
@@ -172,12 +216,12 @@ def echart_base() -> dict:
         "backgroundColor": "transparent",
         "textStyle": {"fontFamily": FONT, "color": BRUME},
         "grid": {"left": 46, "right": 14, "top": 42, "bottom": 30},
-        "tooltip": {"trigger": "axis", "backgroundColor": "#ffffff", "borderWidth": 0, "borderRadius": 12,
-                    "padding": [10, 14], "extraCssText": "box-shadow:0 4px 20px rgba(0,0,0,.14)", "textStyle": {"color": LICHEN, "fontFamily": FONT}},
+        "tooltip": {"trigger": "axis", "backgroundColor": "#1f2024", "borderWidth": 1, "borderColor": "#3a3b41", "borderRadius": 10,
+                    "padding": [10, 14], "extraCssText": "box-shadow:0 14px 40px rgba(0,0,0,.6)", ":valueFormatter": _NB_FR, "textStyle": {"color": LICHEN, "fontFamily": FONT}},
         "legend": {"textStyle": {"color": BRUME, "fontSize": 13}, "top": 0, "right": 0, "itemWidth": 10, "itemHeight": 10,
                    "icon": "circle"},
         "xAxis": {"type": "category", "axisLine": {"show": False}, "axisTick": {"show": False},
                   "axisLabel": {"color": BRUME, "fontSize": 12}},
-        "yAxis": {"type": "value", "splitLine": {"lineStyle": {"color": "#ececef"}},
-                  "axisLabel": {"color": BRUME, "fontSize": 12}},
+        "yAxis": {"type": "value", "splitLine": {"lineStyle": {"color": GRILLE}},
+                  "axisLabel": {"color": BRUME, "fontSize": 12, ":formatter": _NB_FR}},
     }

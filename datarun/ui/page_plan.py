@@ -12,6 +12,7 @@ from datarun import montre, muscu, plan_edit, plan_engine as pe, sante, storage
 from datarun.config import N_WEEKS, PLAN_START, RACE_DATE, RACE_NAME
 from datarun.models import HARD, RUNNING_KINDS, PlannedSession
 from datarun.ui import montre_view as mv, theme
+from datarun.ui.seance_dessin import dessin, duree, titre_court
 
 DAYS = ["L", "M", "M", "J", "V", "S", "D"]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -105,12 +106,14 @@ def build(conn_factory, today_fn) -> None:
                     free = (s.status == "prevue" and d >= today and not plan_edit.is_race(s)
                             and not plan_edit.is_linked(s))
                     dot = '<span class="dr-dot" title="Modifiée"></span>' if s.id in modified else ""
-                    title = html.escape(s.title)
-                    items += (f'<button type="button" class="dr-ses" data-id="{s.id}" draggable="{str(free).lower()}">'
-                              f'{title if s.status != "remplacee" else f"<s>{title}</s>"}{dot}</button>')
+                    title = html.escape(titre_court(s.title))             # la durée est écrite dessous
+                    items += (f'<button type="button" class="dr-ses" title="{html.escape(s.title, quote=True)}" data-id="{s.id}" draggable="{str(free).lower()}">'
+                              f'{title if s.status != "remplacee" else f"<s>{title}</s>"}{dot}<small>{duree(s.duration_min)}</small></button>')
                 open_ = ' data-open="1"' if d >= today and d != RACE_DATE else ""
                 cls = _cell_class(ss) + (" today" if d == today else "")
-                out.append(f'<div class="dr-day {cls}" data-day="{d.isoformat()}"{open_}><div class="d">{DAYS[i]} {d.day}'
+                live = next((s for s in ss if s.status != "remplacee" and s.kind in RUNNING_KINDS), next((s for s in ss if s.status != "remplacee"), None))
+                tint = f' style="--k:{theme.SEANCE_COL.get(live.kind, theme.BRUME)}"' if live else ""
+                out.append(f'<div class="dr-day {cls}"{tint} data-day="{d.isoformat()}"{open_}><div class="d">{DAYS[i]} {d.day}'
                            f'</div><div class="l">{items}{"" if ss else "<span class=dr-rest>repos</span>"}</div></div>')
             return "".join(out)
 
@@ -121,9 +124,32 @@ def build(conn_factory, today_fn) -> None:
             done = sum(x.duration_min for x in storage.get_done_sessions(conn, ws, ws + timedelta(days=6))
                        if x.sport == "course") / 60
             return (f"{_fr(sum(s.duration_min for s in runs) / 60)} h de course prévues, objectif {_fr(t.hours)} h et "
-                    f"{t.dplus:.0f} m D+" + (f". Fait : {_fr(done)} h" if done else ""))
+                    f"{theme.nb(t.dplus)} m D+" + (f". Fait : {_fr(done)} h" if done else ""))
+
+        def overview() -> str:
+            """Une barre par semaine : sa hauteur est le temps de course prévu, le bleu ce qui est fait."""
+            today = today_fn()
+            now, rows = pe.week_of(today), []
+            for w in range(1, N_WEEKS + 1):
+                ws = pe.week_start(w)
+                plan = [s for s in storage.get_planned(conn, ws, ws + timedelta(days=6)) if s.kind in RUNNING_KINDS and s.status != "remplacee" and not plan_edit.is_race(s)]
+                done = sum(x.duration_min for x in storage.get_done_sessions(conn, ws, min(ws + timedelta(days=6), today)) if x.sport == "course") / 60 if ws <= today else 0
+                rows.append((w, ws, sum(s.duration_min for s in plan) / 60, done, sum(s.dplus_m for s in plan)))
+            top_h = max(max(p, d) for _, _, p, d, _ in rows) or 1
+            out = ""
+            for w, ws, p, d, up in rows:
+                race = ws <= RACE_DATE <= ws + timedelta(days=6)
+                tip = f"Semaine {w}, du {ws:%d/%m} au {ws + timedelta(days=6):%d/%m}\n" + (RACE_NAME if race else f"Prévu : {_fr(p)} h et {theme.nb(up)} m") + (f"\nFait : {_fr(d)} h" if d else "")
+                h = max(p, d)
+                out += (f'<button type="button" class="{"now " if w == now else ""}{"race" if race else ""}" data-w="{w}" data-tip="{tip}" aria-label="{tip}">'
+                        f'<i style="height:{100 if race else h / top_h * 100:.0f}px"><i style="height:{d / h * 100 if h and not race else 0:.0f}%"></i></i><span>{w}</span></button>')
+            for ph in dict.fromkeys(pe.phase_of_week(w) for w in range(1, N_WEEKS + 1)):
+                ws_ = [w for w in range(1, N_WEEKS + 1) if pe.phase_of_week(w) == ph]
+                out += f'<div class="ph{" on" if now in ws_ else ""}{" s" if len(ws_) < 3 else ""}" style="grid-column:span {len(ws_)}" title="{pe.PHASE_LABEL[ph]}">{pe.PHASE_LABEL[ph]}</div>'
+            return f'<div class="drv">{out}</div>'
 
         def redraw():
+            view.set_content(overview())
             mod = modified_ids()
             for w in cells:
                 cells[w].set_content(week_html(w, mod))
@@ -176,6 +202,8 @@ def build(conn_factory, today_fn) -> None:
                     form(dlg, s)
                 else:
                     ui.label(s.title).classes("dr-h")
+                    if art := dessin(s):
+                        ui.html(art, sanitize=False).classes("w-full my-2")
                     ui.label(s.description).classes("dr-small")
                     ui.label(f"{s.duration_min} min, {theme.INTENSITY_FR.get(s.intensity, s.intensity)}"
                              + (f", {s.dplus_m} m D+" if s.dplus_m else "")).style("font-weight:700")
@@ -355,13 +383,18 @@ def build(conn_factory, today_fn) -> None:
                     theme.btn("Remettre les séances d'origine", lambda: restore()).classes("mt-1")
             with ui.row().classes("gap-2 mb-2"):
                 if plan_edit.can_undo(conn):
-                    theme.btn("Annuler mon dernier changement", undo)
+                    theme.btn("Annuler mon dernier changement", undo, "ghost")
                 theme.btn("Ajouter à mon agenda (.ics)", lambda: ui.navigate.to("/plan.ics", new_tab=True), "ghost")
             ui.html('<div class="dr-legend"><i style="background:var(--alerte)"></i>séance dure<i style="background:var(--lien)"></i>séance modifiée'
-                    "<span>Clique un jour de repos pour ajouter une séance.</span></div>", sanitize=False).classes("mb-2")
+                    "<span>Clique un jour de repos pour ajouter une séance.</span></div><div class=\"dr-legend mt-1\">"
+                    + "".join(f'<b><i class="t" style="background:{c}"></i>{n}</b>' for n, c in theme.SEANCE_LEG) + "</div>", sanitize=False).classes("mb-2")
 
         with theme.page("Plan", "Plan sur 20 semaines",
                         "Clique une séance pour la modifier, ou glisse-la vers un autre jour."):
+            with theme.panel("mb-4"):
+                ui.label("Temps de course par semaine").classes("dr-h2")
+                ui.label("En bleu, ce que tu as fait. Clique une semaine pour y aller.").classes("dr-muted dr-small mb-1")
+                view = ui.html(overview(), sanitize=False).classes("w-full")
             top()
             mod = modified_ids()
             current_phase, box, today = None, None, today_fn()
@@ -378,7 +411,7 @@ def build(conn_factory, today_fn) -> None:
                         box = ui.element("div").classes("dr-grid halves")
                 ws = pe.week_start(w)
                 is_now = ws <= today <= ws + timedelta(days=6)
-                with box, ui.column().classes("dr-panel gap-0" + (" now" if is_now else "")):
+                with box, ui.column().classes("dr-panel gap-0" + f" dr-s{w}" + (" now" if is_now else "")):
                     with ui.row().classes("w-full justify-between items-baseline no-wrap"):
                         ui.label(f"Semaine {w}" + (" (en cours)" if is_now else "")).classes("dr-h2")
                         ui.label(f"du {ws:%d/%m} au {ws + timedelta(days=6):%d/%m}").classes("dr-muted dr-small")

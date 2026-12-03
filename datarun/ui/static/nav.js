@@ -36,8 +36,14 @@
     else for (const t of ["keydown", "keyup"]) window.dispatchEvent(new KeyboardEvent(t, { key: "Escape", code: "Escape", keyCode: 27, which: 27, bubbles: true }));
     return true;
   }
-  let guard = false;
+  let guard = false, first = null;
+  const settled = () => document.documentElement.classList.remove("dr-in");
   function scan() {
+    const p = document.querySelector(".dr-hero, .dr-panel, .drd-kpi");
+    if (p && !first) { first = p; setTimeout(settled, 1600); }
+    else if (first && !first.isConnected) settled();                    // contenu redessiné : pas de deuxième arrivée
+    const tab = document.querySelector(".dr-tabs .on");
+    if (tab && !tab.dataset.ok) { tab.dataset.ok = "1"; tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - 60; }      // téléphone : l'onglet ouvert reste visible
     const b = document.getElementById("dr-back");
     if (b && !b.dataset.ok) {
       b.dataset.ok = "1";
@@ -59,15 +65,23 @@
   });
 
   // ---------- recherche
-  const LIENS = [["Ma journée", "/"], ["Plan", "/plan"], ["Débrief", "/debrief"], ["Mon niveau", "/niveau"], ["Mes courses", "/courses"], ["Signaler une douleur", "/sante"]];
+  const ACTIONS = [["Ajouter une séance faite", "/journal?ajout=1"], ["Signaler une douleur", "/sante"], ["Envoyer une séance sur ma montre", "/montre"], ["Faire une séance de muscu", "/muscu"]];
+  const PAGES = [["Plan", "/plan"], ["Débrief", "/debrief"], ["Mon niveau", "/niveau"], ["Jour de course", "/course"]];
+  const recent = () => path.slice(0, -1).reverse().filter((p, i, a) => p.u !== here && a.findIndex((q) => q.n === p.n) === i).slice(0, 3);
   let box, input, list, timer, seq = 0, sel = -1;
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
 
   function row(i) {
     const a = el("a", "r");
     a.href = i.url; a.setAttribute("role", "option");
-    a.append(el("b", "", i.titre));
-    if (i.detail) a.append(el("small", "", i.detail));
+    const u = new URL(i.url, location.href), k = meta.tuiles || {};
+    const own = k[u.pathname + (u.searchParams.get("vue") ? `?vue=${u.searchParams.get("vue")}` : "")] || k[u.pathname];
+    if (own) { const s = el("span"); s.innerHTML = own; a.append(s.firstElementChild); }      // pastilles fabriquées par theme.py
+    const txt = el("span");
+    txt.append(el("b", "", i.titre));
+    if (i.detail) txt.append(el("small", "", i.detail));
+    a.append(txt);
+    if (i.type) a.append(el("em", "", i.type));
     return a;
   }
   function render(groups, empty) {
@@ -80,7 +94,12 @@
     if (empty) list.append(el("p", "", empty));
     if (groups.length && input.value.trim()) move(1);
   }
-  function home() { render([{ groupe: "Raccourcis", items: LIENS.map(([titre, url]) => ({ titre, url })) }]); }
+  function home() {
+    const as = (l, type) => l.map(([titre, url]) => ({ titre, url, type })), vus = recent();
+    render([...(vus.length ? [{ groupe: "Vu à l'instant", items: as(vus.map((p) => [p.n, p.u]), "Page") }] : []), { groupe: "Actions", items: as(ACTIONS, "Action") },
+      { groupe: "Pages", items: as(PAGES.filter(([n]) => !vus.some((p) => p.n === n)), "Page") }]);
+    move(1);
+  }
   function move(d) {
     const rows = [...list.querySelectorAll("a")];
     if (!rows.length) return;
@@ -113,7 +132,13 @@
     input.setAttribute("aria-label", "Rechercher");
     const close = el("button", "", "Fermer"); close.type = "button"; close.onclick = hide;
     list = el("div", "list"); list.setAttribute("role", "listbox");
-    top.append(input, close); card.append(top, list); box.append(card); document.body.append(box);
+    const foot = el("div", "foot");
+    for (const [keys, txt] of [[["↑", "↓"], "choisir"], [["Entrée"], "ouvrir"], [["Échap"], "fermer"]]) {
+      const s = el("span");
+      keys.forEach((x) => s.append(el("kbd", "", x)));
+      s.append(txt); foot.append(s);
+    }
+    top.append(input, close); card.append(top, list, foot); box.append(card); document.body.append(box);
     box.addEventListener("click", (e) => { if (e.target === box) hide(); });
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(ask, 130); });
     input.addEventListener("keydown", (e) => {
@@ -133,7 +158,19 @@
   addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
     if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) { e.preventDefault(); box.hidden ? show() : hide(); }
+    else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && box.hidden && !e.altKey && !e.ctrlKey && !e.metaKey && document.activeElement === document.body && !open())
+      document.querySelector(`[aria-label="${e.key === "ArrowLeft" ? "Séance précédente" : "Séance suivante"}"]`)?.click();        // débrief : d'une séance à l'autre
   });
+
+  // ---------- habillage : lumière sous le curseur, animation d'arrivée jouée une seule fois
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    addEventListener("pointermove", (e) => {
+      const p = e.target.closest?.(".dr-panel, .dr-hero, .drd-kpi");
+      if (!p) return;
+      const r = p.getBoundingClientRect();
+      p.style.setProperty("--x", `${e.clientX - r.left}px`); p.style.setProperty("--y", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
 
   build();
   scan();

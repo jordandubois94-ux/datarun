@@ -12,8 +12,8 @@ from datarun.config import DB_PATH
 from datarun.ui import (access, feuille, page_analyse, page_coach, page_course, page_courses, page_debrief, page_jourj, page_journal, page_materiel, page_montre, page_niveau,
                         page_parcours, page_plan, page_reglages, page_muscu, page_sante)
 
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1d1d1f"/>'
-           '<path d="M2 24c5-3 7-13 11-13s4 6 7 6 3-4 5-4c3 0 4 6 5 9a16 16 0 0 1-28 2z" fill="#ffffff"/></svg>')
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#ff5f57"/>'
+           '<path d="M2 24c5-3 7-13 11-13s4 6 7 6 3-4 5-4c3 0 4 6 5 9a16 16 0 0 1-28 2z" fill="#160606"/></svg>')
 
 STATIC = Path(__file__).parent / "datarun" / "ui" / "static"
 
@@ -69,8 +69,8 @@ def feuille_route(pour: str = "moi"):
 @app.get("/manifest.webmanifest")
 def manifest():
     icons = [{"src": f"/dr/icones/icone-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p} for n in (192, 512) for p in ("any", "maskable")]
-    return JSONResponse({"name": "DATARUN", "short_name": "DATARUN", "lang": "fr", "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#f5f5f7",
-                         "theme_color": "#f5f5f7", "icons": icons, "shortcuts": [{"name": n, "url": u} for n, u in (("Débrief", "/debrief"), ("Plan", "/plan"), ("Montre", "/montre"))]},
+    return JSONResponse({"name": "DATARUN", "short_name": "DATARUN", "lang": "fr", "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#0b0c0e",
+                         "theme_color": "#0b0c0e", "icons": icons, "shortcuts": [{"name": n, "url": u} for n, u in (("Débrief", "/debrief"), ("Plan", "/plan"), ("Montre", "/montre"))]},
                         media_type="application/manifest+json")
 
 
@@ -82,9 +82,9 @@ def service_worker():
 @app.get("/hors-ligne")
 def hors_ligne():
     return HTMLResponse('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DATARUN</title>'
-                        '<body style="font:17px/1.5 -apple-system,system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f;padding:14vh 24px;max-width:520px;margin:auto">'
+                        '<body style="font:17px/1.5 -apple-system,system-ui,sans-serif;background:#0b0c0e;color:#ececee;padding:14vh 24px;max-width:520px;margin:auto">'
                         "<h1 style='letter-spacing:-.03em'>Pas de connexion au PC</h1><p>L'appli tourne sur ton PC. Vérifie qu'il est allumé, puis réessaie.</p>"
-                        "<p><a href='/'>Réessayer</a></p><p>Disponible sans réseau : <a href='/feuille?pour=moi'>ta feuille de route</a>.</p></body></html>")
+                        "<p><a style='color:#7cc6ff' href='/'>Réessayer</a></p><p>Disponible sans réseau : <a style='color:#7cc6ff' href='/feuille?pour=moi'>ta feuille de route</a>.</p></body></html>")
 
 
 for page in (page_course, page_plan, page_debrief, page_niveau, page_montre, page_journal, page_sante, page_analyse, page_parcours, page_courses, page_jourj,
