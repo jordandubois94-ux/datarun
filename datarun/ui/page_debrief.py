@@ -126,7 +126,7 @@ def curves(d: db.Debrief) -> None:
             s["areaStyle"] = {"opacity": 0.25}
         marks = []
         if name == "Vitesse" and d.reps:
-            marks = [[{"xAxis": round(b.debut / 60, 3), "itemStyle": {"color": "rgba(87,182,255,.13)"}}, {"xAxis": round((b.debut + b.sec) / 60, 3)}] for b in d.reps]
+            marks = [[{"xAxis": round(b.debut / 60, 3), "itemStyle": {"color": "rgba(200,164,77,.16)"}}, {"xAxis": round((b.debut + b.sec) / 60, 3)}] for b in d.reps]
         if name == "Cardio" and d.zones[0][1]:
             for k, (_, a, b, _m) in enumerate(d.zones):
                 marks.append([{"yAxis": a, "itemStyle": {"color": theme.ZONES[k], "opacity": 0.16}}, {"yAxis": b + 1 if b else 260}])
@@ -143,7 +143,7 @@ def curves(d: db.Debrief) -> None:
         "tooltip": {"trigger": "axis", "backgroundColor": "#121211", "borderWidth": 1, "borderColor": "#3a3935", "padding": [10, 14], "extraCssText": "box-shadow:0 14px 40px rgba(0,0,0,.6);border-radius:10px",
                     "textStyle": {"color": theme.LICHEN, "fontFamily": theme.FONT}, ":formatter": TOOLTIP},
         "dataZoom": [{"type": "slider", "xAxisIndex": idx, "top": top + 2, "height": 22, "showDetail": False, "borderColor": "transparent", "backgroundColor": "#121211",
-                      "fillerColor": "rgba(87,182,255,.16)", "handleStyle": {"color": theme.JONQUILLE}, "showDataShadow": False}],
+                      "fillerColor": "rgba(200,164,77,.16)", "handleStyle": {"color": theme.JONQUILLE}, "showDataShadow": False}],
     }).classes("w-full mt-2").style(f"height:{top + 30}px")
 
 
