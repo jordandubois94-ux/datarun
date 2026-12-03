@@ -83,7 +83,7 @@ def build(conn_factory, today_fn) -> None:
                         o["yAxis"]["name"] = "m"
                         o["series"] = [
                             {"name": "Fait", "type": "bar", "data": [round(r.done_dplus) if r.start <= today else None
-                                                                     for r in rows], "color": "#ff9a52",
+                                                                     for r in rows], "color": theme.OR_SOMBRE,
                              "barWidth": "62%", "itemStyle": {"borderRadius": 5}},
                             {"name": "Objectif", "type": "line", "smooth": 0.35, "data": [round(r.target_dplus)
                                                                                             for r in rows],

@@ -108,7 +108,7 @@ def tech_body(conn, s: DoneSession) -> None:
         kmh = [round(60 / x.allure, 2) if x.allure else None for x in laps]
         o["yAxis"] = [{**o["yAxis"], "name": "km/h", "min": max(0, int(min(v for v in kmh if v) - 2))},
                       {"type": "value", "min": 100, "max": 210, "splitLine": {"show": False}, "axisLabel": {"color": theme.BRUME}}]
-        o["series"] = [{"name": "Vitesse (km/h)", "type": "bar", "data": kmh, "color": "#2f638f", "itemStyle": {"borderRadius": 4}},
+        o["series"] = [{"name": "Vitesse (km/h)", "type": "bar", "data": kmh, "color": theme.ECORCE, "itemStyle": {"borderRadius": 4}},
                        {"name": "Cardio", "type": "line", "yAxisIndex": 1, "data": [x.hr for x in laps], "color": theme.BALISE,
                         "symbol": "none", "smooth": 0.2}]
         ui.echart(o).classes("w-full").style("height:210px")
@@ -135,7 +135,7 @@ def _trend(title: str, sub: str, months, values, unit: str, d: int) -> None:
         o["grid"]["top"] = 22
         o["xAxis"]["data"] = months
         o["yAxis"].update({"min": round(min(known) - pad, d), "max": round(max(known) + pad, d), "splitNumber": 4})
-        o["series"] = [{"name": unit, "type": "line", "data": vals, "color": {"Rendement": theme.SAPIN, "Cadence": "#b59cff", "Longueur de foulée": "#ff9a52"}.get(title, theme.JONQUILLE), "symbol": "circle", "symbolSize": 7, "connectNulls": True,
+        o["series"] = [{"name": unit, "type": "line", "data": vals, "color": {"Rendement": theme.SAPIN, "Cadence": theme.OR_CLAIR, "Longueur de foulée": theme.LICHEN}.get(title, theme.JONQUILLE), "symbol": "circle", "symbolSize": 7, "connectNulls": True,
                         "lineStyle": {"width": 2.5}}]
         ui.echart(o).classes("w-full mt-2").style("height:200px")
 
@@ -263,7 +263,7 @@ def recovery_tab(conn, today: date) -> None:
     with ui.element("div").classes("dr-grid halves mt-4"):
         chart("Score de forme", "Sur 100, les 4 dernières semaines.", [f.score if f else None for f in scores], "bar", 0, 100, theme.SAPIN)
         chart("Sommeil", "Heures par nuit. Un trou : la montre n'était pas au poignet.",
-              [round(nights[d].sleep_min / 60, 1) if d in nights and nights[d].sleep_min else None for d in days], "bar", 0, None, "#b59cff")
+              [round(nights[d].sleep_min / 60, 1) if d in nights and nights[d].sleep_min else None for d in days], "bar", 0, None, theme.OR)
         chart("Cardio de repos", "Il monte quand tu es fatigué ou que tu couves quelque chose.", rhr, "line", min(known) - 3, max(known) + 3, theme.BALISE)
         chart("Body Battery au réveil", "Ta réserve d'énergie le matin, sur 100.",
               [nights[d].bb_wake if d in nights else None for d in days], "bar", 0, 100)

@@ -40,7 +40,7 @@ def build(conn_factory, today_fn) -> None:
   <div class="drp3-pad">{pad}</div>
   <div class="drp3-bar"><button type="button" class="main" data-a="play">Survoler la course</button>
    <button type="button" data-a="speed">Vitesse ×1</button></div>
-  <div class="drp3-src">Photo aérienne © IGN, relief Mapzen, sentiers © OpenStreetMap</div></div>
+  <div class="drp3-src">Relief © Mapzen (EU-DEM, SRTM), sentiers © OpenStreetMap</div></div>
  <div class="drp3-info"><div><b data-f="km">0</b>km</div><div><b data-f="alt">0</b>m d'altitude</div>
   <div><b data-f="pente">0</b>% de pente</div><div><b data-f="dplus">0</b>m de montée restants</div>
   <div><b data-f="heure">–</b>heure du plan de course</div></div>

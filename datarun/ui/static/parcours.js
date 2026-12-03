@@ -1,6 +1,10 @@
-// DATARUN — parcours du Grand Ballon en 3D : relief réel + photo aérienne IGN, déplacement libre, survol guidé, profil lié.
+// DATARUN — parcours du Grand Ballon en 3D : relief réel bioluminescent (bleu-vert, halo bloom), déplacement libre, survol guidé, profil lié.
 import * as THREE from "./vendor/three.module.min.js";
 import { MapControls } from "./vendor/MapControls.js";
+import { EffectComposer } from "./vendor/postprocessing/EffectComposer.js";
+import { RenderPass } from "./vendor/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "./vendor/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "./vendor/postprocessing/OutputPass.js";
 
 const EXAG = 1.45;                       // relief légèrement accentué
 const LIFT = 0.022;                      // le tracé flotte 22 m au-dessus du sol
@@ -20,9 +24,9 @@ void main(){
 const RIB_FS = `uniform float cur; uniform float alpha; varying float vKm; varying float vSide;
 void main(){
   float e = abs(vSide);
-  vec3 done = vec3(1.0, 0.79, 0.16), todo = vec3(1.0);
+  vec3 done = vec3(0.95, 0.70, 0.22), todo = vec3(0.62, 0.45, 0.14);     // or : déjà parcouru, plus sombre : à venir
   vec3 c = vKm < cur ? done : todo;
-  c = mix(c, vec3(0.05, 0.16, 0.15), smoothstep(0.58, 0.72, e));       // liseré sombre : lisible sur neige ou forêt
+  c = mix(c, vec3(0.01, 0.04, 0.05), smoothstep(0.58, 0.72, e));       // liseré sombre : détache l'or des lueurs bleu-vert
   gl_FragColor = vec4(c, alpha * (1.0 - smoothstep(0.9, 1.0, e)));
   #include <colorspace_fragment>
 }`;
@@ -50,6 +54,12 @@ export async function mount(elId, opts = {}) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.03, 90);
+  scene.background = new THREE.Color(0x03080a);                          // nuit bleu-noir
+  // halo réel : rendu, puis bloom à demi-résolution, puis conversion des couleurs
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), small ? 0.45 : 0.65, 0.4, 0.2));
+  composer.addPass(new OutputPass());
 
   // ---- repères : x vers l'est, z vers le sud, en km
   const X = (lon) => ((lon - M.lon0) / (M.lon1 - M.lon0) - 0.5) * M.km_w;
@@ -86,35 +96,41 @@ export async function mount(elId, opts = {}) {
   geo.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
   geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
   geo.setIndex(new THREE.BufferAttribute(idx, 1));
-  const tex = await new THREE.TextureLoader().loadAsync(new URL("ortho.jpg", dir).href);
-  if (!host.isConnected) return null;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const tu = { time: { value: 0 }, half: { value: new THREE.Vector2(M.km_w / 2, M.km_h / 2) } };
-  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0, transparent: true });
+  const tu = { time: { value: 0 }, half: { value: new THREE.Vector2(M.km_w / 2, M.km_h / 2) }, alt0: { value: M.min }, exag: { value: EXAG } };
+  // bioluminescent : plus de photo, un sol bleu-noir dont les lignes du relief émettent la lumière
+  const mat = new THREE.MeshStandardMaterial({ color: 0x0b1a1f, roughness: 0.95, metalness: 0, transparent: true });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, tu);
-    sh.vertexShader = "varying vec3 vW;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vW = position;");
-    sh.fragmentShader = `varying vec3 vW; uniform float time; uniform vec2 half;
+    sh.uniforms.halfSize = tu.half;
+    sh.vertexShader = "varying vec3 vW; varying vec3 vN;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vW = position; vN = normal;");
+    sh.fragmentShader = `varying vec3 vW; varying vec3 vN; uniform float time; uniform vec2 halfSize; uniform float alt0; uniform float exag;
       float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
         return mix(mix(hs(i), hs(i+vec2(1,0)), f.x), mix(hs(i+vec2(0,1)), hs(i+vec2(1,1)), f.x), f.y); }
-    ` .replace(/\bhalf\b/g, "halfSize") + sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>
-      gl_FragColor.rgb = pow(gl_FragColor.rgb, vec3(0.80)) * vec3(0.80, 0.86, 0.90);
-      // brume de vallée, qui dérive lentement
+      float iso(float v, float w){ return 1.0 - smoothstep(0.0, w, abs(fract(v - 0.5) - 0.5) / max(fwidth(v), 1e-4)); }
+    ` + sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>
+      float alt = vW.y / exag * 1000.0 + alt0;                              // altitude réelle, en mètres
+      vec3 glow = vec3(0.08, 0.95, 0.78);                                    // bleu-vert
+      float wave = exp(-pow((alt - (alt0 - 100.0 + fract(time * 0.035) * 1250.0)) / 70.0, 2.0));   // onde qui monte des vallées
+      float steep = 1.0 - clamp(normalize(vN).y, 0.0, 1.0);
+      float lines = iso(alt / 50.0, 0.9) * 0.14 + iso(alt / 250.0, 1.3) * 0.6;
+      vec3 col = gl_FragColor.rgb * vec3(0.5, 0.75, 0.85);
+      col += glow * lines * (0.45 + 1.1 * wave);
+      col += glow * steep * 0.035 * (0.5 + wave);
+      // brume de vallée, phosphorescente, qui dérive lentement
       float m = ns(vW.xz * 0.55 + vec2(time * 0.02, 0.0)) * 0.6 + ns(vW.xz * 1.7 - vec2(time * 0.03, time * 0.01)) * 0.4;
-      float fogV = smoothstep(0.42, 0.0, vW.y) * smoothstep(0.35, 0.85, m) * 0.55;
-      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.36, 0.43, 0.50), fogV);
+      float fogV = smoothstep(0.42, 0.0, vW.y) * smoothstep(0.35, 0.85, m) * 0.4;
+      col = mix(col, vec3(0.02, 0.16, 0.15), fogV);
+      gl_FragColor.rgb = col;
       // bords fondus, irréguliers : pas de plateau rectangulaire
       vec2 q = abs(vW.xz) / halfSize;
       float edge = length(pow(q, vec2(3.0))) + (ns(vW.xz * 0.8) - 0.5) * 0.28;
       gl_FragColor.a *= 1.0 - smoothstep(0.62, 0.98, edge);`);
-    sh.uniforms.halfSize = tu.half;
   };
   const terrain = new THREE.Mesh(geo, mat);
   scene.add(terrain);
-  scene.add(new THREE.HemisphereLight(0xe8f3f6, 0x6d7a5c, 1.7));
-  const sun = new THREE.DirectionalLight(0xffe6bd, 2.5);
+  scene.add(new THREE.HemisphereLight(0x6fb8c4, 0x020607, 0.55));       // lumière froide et faible : le relief se devine
+  const sun = new THREE.DirectionalLight(0x9fe8ff, 0.7);
   sun.position.set(9, 6, 3);
   scene.add(sun);
 
@@ -251,7 +267,7 @@ export async function mount(elId, opts = {}) {
     pctx.rect(0, 0, (km / data.km) * w, h);
     pctx.clip();
     path();
-    pctx.fillStyle = "#ff5f57";
+    pctx.fillStyle = "#c8a44d";
     pctx.fill();
     pctx.restore();
     pctx.fillStyle = "#a0a1a7";
@@ -336,6 +352,8 @@ export async function mount(elId, opts = {}) {
     const w = view.clientWidth, h = view.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
+    composer.setPixelRatio(renderer.getPixelRatio());
+    composer.setSize(w, h);
     camera.aspect = w / h;
     camera.fov = w < h ? 58 : 42;
     camera.updateProjectionMatrix();
@@ -363,7 +381,7 @@ export async function mount(elId, opts = {}) {
   };
   let tick = 0;
   function frame() {
-    if (!host.isConnected) { renderer.dispose(); return; }
+    if (!host.isConnected) { composer.dispose(); renderer.dispose(); return; }
     requestAnimationFrame(frame);
     if (!onScreen || document.hidden) { clock.getDelta(); return; }
     const dt = Math.min(clock.getDelta(), 0.06);
@@ -408,7 +426,7 @@ export async function mount(elId, opts = {}) {
     v.copy(me.p).project(camera);
     me.e.style.transform = `translate(${(v.x * 0.5 + 0.5) * w}px,${(-v.y * 0.5 + 0.5) * h}px) translate(-50%,-50%)`;
     me.e.classList.toggle("hide", v.z > 1);
-    renderer.render(scene, camera);
+    composer.render();
   }
   frame();
   const api = { setKm, flyTo, play, stop, state: () => ({ km, playing, cam: camera.position.toArray(), tgt: ctl.target.toArray(), pts: n, upTot }) };

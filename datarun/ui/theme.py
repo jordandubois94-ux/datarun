@@ -1,7 +1,8 @@
-"""Habillage sombre, esprit palette de commandes : fond presque noir, surfaces étagées, filets fins.
+"""Habillage « Topo » : une feuille de carte la nuit. Noir, blanc cassé, gris, or ; un seul rouge sourd, réservé aux alertes.
 
-Bleu pour les données et les liens, vert « fait », jaune « prudence », rouge « danger ». Chaque page a sa pastille colorée (PAGES_ICO).
-Police Inter, embarquée dans static/fonts. La feuille de style est dans static/style.css.
+Or : ce qui compte maintenant (aujourd'hui, la page active, les liens, les données mises en avant). Blanc cassé : fait. Gris : le reste.
+Pas de cartes : des filets fins. Polices embarquées dans static/fonts : Big Shoulders (titres, chiffres), IBM Plex Mono (repères,
+dates, légendes), Instrument Serif italique (accents), Inter (texte courant). La feuille de style est dans static/style.css.
 """
 from __future__ import annotations
 
@@ -12,17 +13,20 @@ from pathlib import Path
 from nicegui import ui
 
 # Noms historiques (utilisés par les pages).
-NUIT, ARDOISE, ARDOISE_2, COURBE = "#0b0c0e", "#131417", "#1b1c20", "#3a3b41"
-LICHEN, BRUME, ECORCE = "#ececee", "#a0a1a7", "#6f7077"
-OCRE, BALISE, SAPIN, MIEL = "#57b6ff", "#ff6b6b", "#59d499", "#ffc24b"
-JONQUILLE, MYRTILLE, FEU = "#57b6ff", "#57b6ff", "#ff5f57"
-GRILLE, PISTE = "#222328", "#26272c"                                  # lignes des graphiques, fond des jauges
-ZONES = ["#5d7691", "#57b6ff", "#59d499", "#ffc24b", "#ff6b6b"]      # cardio, de très facile à maximal
+OR, OR_CLAIR, OR_SOMBRE, ROUGE = "#c8a44d", "#e3c77a", "#9a7d38", "#c4564a"
+NUIT, ARDOISE, ARDOISE_2, COURBE = "#0a0a09", "#121211", "#1a1a18", "#3a3935"
+LICHEN, BRUME, ECORCE = "#f3f1ea", "#a9a7a0", "#77756e"
+OCRE, BALISE, SAPIN, MIEL = OR, ROUGE, "#e7e5de", OR_CLAIR                # données / danger / fait / prudence
+JONQUILLE, MYRTILLE, FEU = OR, OR, OR
+GRILLE, PISTE = "#22221f", "#262623"                                  # lignes des graphiques, fond des jauges
+ZONES = ["#4a4944", "#77756e", "#a9a7a0", OR, OR_CLAIR]               # cardio, de très facile à maximal : du gris vers l'or
 
 INTENSITY_FR = {"facile": "facile", "modere": "modéré", "dur": "dur", "course": "course"}
-LEVEL_COLOR = {"vert": SAPIN, "jaune": MIEL, "orange": "#ff9a52", "rouge": BALISE}
+LEVEL_COLOR = {"vert": BRUME, "jaune": OR_CLAIR, "orange": OR, "rouge": ROUGE}
 
 FONT = "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+TITRE = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
+MONO = "'IBM Plex Mono', ui-monospace, monospace"
 STYLE = Path(__file__).parent / "static" / "style.css"
 
 
@@ -82,15 +86,17 @@ HUBS = [
 
 def apply() -> None:
     ui.dark_mode(True)
-    ui.colors(primary=MYRTILLE, secondary=SAPIN, accent=JONQUILLE, dark="#17181b", dark_page=NUIT, positive=SAPIN, negative=BALISE,
+    ui.colors(primary=OR, secondary=LICHEN, accent=OR, dark=ARDOISE, dark_page=NUIT, positive=SAPIN, negative=BALISE,
               warning=MIEL)
     v = int(STYLE.stat().st_mtime)
     ui.add_head_html(
-        '<meta name="theme-color" content="#0b0c0e"><link rel="manifest" href="/manifest.webmanifest">'
+        '<meta name="theme-color" content="#0a0a09"><link rel="manifest" href="/manifest.webmanifest">'
         '<link rel="apple-touch-icon" href="/dr/icones/icone-180.png"><meta name="mobile-web-app-capable" content="yes">'
         '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DATARUN">'
         '<meta name="apple-mobile-web-app-status-bar-style" content="black"><script>document.documentElement.classList.add("dr-in")</script>'
         '<link rel="preload" href="/dr/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>'
+        '<link rel="preload" href="/dr/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
+        '<link rel="preload" href="/dr/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
         f'<link rel="stylesheet" href="/dr/style.css?v={v}">'
         '<link rel="expect" href="#dr-menu-lu" blocking="render">'                     # première image : pas avant d'avoir lu le menu
         "<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>"
@@ -98,18 +104,20 @@ def apply() -> None:
         '<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".dr-side a, .dr-nav a, .dr-tabs a"},"eagerness":"conservative"}]}</script>')
 
 
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#ff5f57"/><path d="M0 24c5-3 7-13 11-13s4 6 7 6 3-4 5-4c4 0 5 7 9 9v12H0z" fill="#160606"/>'
-        '<circle cx="22" cy="7.500" r="2.300" fill="#fff"/></svg>')
-_R, _O, _J, _V, _B, _P, _M = "#ff6b6b", "#ff9a52", "#ffc24b", "#59d499", "#57b6ff", "#b59cff", "#ff86c8"
-# page : (icône, couleur). La couleur aide à retrouver une page d'un coup d'œil, dans le menu et dans la recherche.
+LOGO = ""                                                              # la marque est un mot, pas une image
+_R = _O = _J = _V = _B = _P = _M = BRUME
+# page : (icône, couleur). Plus de pastilles de couleur : l'icône ne sert qu'à la barre du téléphone et à la recherche.
 PAGES_ICO = {"Aujourd'hui": ("jour", _O), "Coach": ("coach", _P), "Plan": ("plan", _R), "Débrief": ("debrief", _B), "Séances": ("journal", _V), "Montre": ("montre", _J),
              "Muscu": ("renfo", _M), "Mon niveau": ("niveau", _V), "Technique": ("technique", _B), "Charge": ("charge", _O), "Récupération": ("lune", _P),
-             "Courses": ("courses", _J), "Parcours": ("parcours", _V), "Jour de course": ("course", _R), "Matériel": ("materiel", _B), "Corps": ("sante", _M), "Réglages": ("reglages", "#a0a1a7")}
+             "Courses": ("courses", _J), "Parcours": ("parcours", _V), "Jour de course": ("course", _R), "Matériel": ("materiel", _B), "Corps": ("sante", _M), "Réglages": ("reglages", BRUME)}
 
 
 # couleur d'une séance dans le plan, par famille
-SEANCE_COL = {"footing": _V, "recup": _V, "cotes": _R, "seuil_montee": _R, "tapis_incline": _O, "sortie_dplus": _O, "sortie_longue": _B, "muscu": _M, "club": _P, "course": _J, "natation": "#4fd1c5"}
-SEANCE_LEG = (("Facile", _V), ("Club", _P), ("Côtes et seuil", _R), ("Montée", _O), ("Sortie longue", _B), ("Muscu", _M), ("Course", _J))
+# du plus doux (gris) au plus dur (or) ; la sortie longue en blanc, la course en or clair
+SEANCE_COL = {"footing": "#8a8880", "recup": "#8a8880", "cotes": OR, "seuil_montee": OR, "tapis_incline": OR_SOMBRE, "sortie_dplus": OR_SOMBRE,
+              "sortie_longue": LICHEN, "muscu": "#5f5d57", "club": "#cfcdc6", "course": OR_CLAIR, "natation": "#6f6d66"}
+SEANCE_LEG = (("Facile", "#8a8880"), ("Club", "#cfcdc6"), ("Côtes et seuil", OR), ("Montée", OR_SOMBRE), ("Sortie longue", LICHEN), ("Muscu", "#5f5d57"),
+              ("Course", OR_CLAIR))
 
 
 def tile(page_name: str) -> str:
@@ -216,7 +224,7 @@ def echart_base() -> dict:
         "backgroundColor": "transparent",
         "textStyle": {"fontFamily": FONT, "color": BRUME},
         "grid": {"left": 46, "right": 14, "top": 42, "bottom": 30},
-        "tooltip": {"trigger": "axis", "backgroundColor": "#1f2024", "borderWidth": 1, "borderColor": "#3a3b41", "borderRadius": 10,
+        "tooltip": {"trigger": "axis", "backgroundColor": "#121211", "borderWidth": 1, "borderColor": COURBE, "borderRadius": 2,
                     "padding": [10, 14], "extraCssText": "box-shadow:0 14px 40px rgba(0,0,0,.6)", ":valueFormatter": _NB_FR, "textStyle": {"color": LICHEN, "fontFamily": FONT}},
         "legend": {"textStyle": {"color": BRUME, "fontSize": 13}, "top": 0, "right": 0, "itemWidth": 10, "itemHeight": 10,
                    "icon": "circle"},

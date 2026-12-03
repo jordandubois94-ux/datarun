@@ -106,6 +106,8 @@ def build(conn_factory, today_fn) -> None:
     async def course_page():
         conn = conn_factory()
         state = {"messages": [], "err": "", "syncing": True, "busy": False, "jour": None, "sem": None}
+        v = int((theme.STYLE.parent / "topo.js").stat().st_mtime)
+        ui.add_body_html(f'<script type="module" src="/dr/topo.js?v={v}"></script>')          # la carte du relief derrière le compte à rebours
 
         @ui.refreshable
         def content():
@@ -114,18 +116,18 @@ def build(conn_factory, today_fn) -> None:
             days_left = (RACE_DATE - today).days
 
             # --- hero : compte à rebours + profil
-            with ui.element("div").classes("dr-hero"):
-                with ui.row().classes("w-full items-end justify-between no-wrap gap-4"):
-                    with ui.column().classes("gap-1"):
-                        with ui.row().classes("items-center gap-x-4 gap-y-0"):
-                            ui.label(date_fr(today).capitalize()).classes("dr-label")
-                            sync_line()
-                        ui.label("En route vers le Grand Ballon").classes("dr-title")
-                        ui.label(f"{RACE_KM} km et {RACE_DPLUS:,} m".replace(",", " ")
-                                 + " de montée. Départ du Markstein, samedi 24 avril à 5 h").classes("dr-muted").style("max-width:60ch")
-                    with ui.column().classes("gap-0 items-end"):
-                        ui.label(str(days_left)).classes("dr-num n-xl")
-                        ui.html("jours<i> avant le départ</i>", sanitize=False).classes("dr-label drh-j")
+            with ui.element("div").classes("dr-hero drt"):
+                ui.html('<canvas class="drt-map" aria-hidden="true"></canvas><canvas class="drt-route" aria-hidden="true"></canvas>'
+                        '<div class="drt-fade"></div>', sanitize=False).classes("drt-bg")
+                with ui.column().classes("drt-in gap-0"):
+                    with ui.row().classes("items-center gap-x-4 gap-y-0"):
+                        ui.label(date_fr(today).capitalize()).classes("dr-label")
+                        sync_line()
+                    ui.html(f'<h1 class="drt-sr">En route vers le Grand Ballon</h1><div class="drt-j" aria-label="{days_left} jours avant le départ">'
+                            f'<span>J–</span><b>{days_left}</b></div><div class="drt-acc" aria-hidden="true">avant le départ</div>', sanitize=False)
+                    ui.html('<dl class="drt-kv">'
+                            f'<div><dt>Distance</dt><dd>{RACE_KM} km</dd></div><div><dt>Montée</dt><dd>{theme.nb(RACE_DPLUS)} m</dd></div>'
+                            '<div><dt>Départ</dt><dd>Sam. 24 avril, 5 h</dd></div><div><dt>Lieu</dt><dd>Markstein</dd></div></dl>', sanitize=False)
                 ui.html(render_profile_svg(progress(conn)), sanitize=False).classes("w-full")
 
             if state["err"]:

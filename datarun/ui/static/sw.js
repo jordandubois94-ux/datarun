@@ -1,5 +1,5 @@
 // Appli installée sur le téléphone : fichiers du site gardés en mémoire, feuille de route lisible sans réseau.
-const C = "datarun-3";
+const C = "datarun-4";
 const GARDE = ["/hors-ligne", "/feuille?pour=moi", "/feuille?pour=poche", "/feuille?pour=proches"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(C).then((c) => Promise.allSettled(GARDE.map((u) => c.add(u)))).then(() => self.skipWaiting()));

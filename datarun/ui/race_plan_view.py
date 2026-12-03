@@ -9,7 +9,7 @@ from datarun import course_profile as cp, journal, race_plan as rp
 from datarun.config import RACE_KM, RACE_LIMIT_H
 from datarun.ui import theme
 
-EFFORT_COLOR = {"facile": "#59d499", "regulier": "#57b6ff", "marche": "#ffc24b", "souple": "#b59cff", "relance": "#ff6b6b"}
+EFFORT_COLOR = {"facile": "#a9a7a0", "regulier": "#f3f1ea", "marche": "#9a7d38", "souple": "#6f6d66", "relance": "#c8a44d"}
 
 
 def _hm(m: float) -> str:

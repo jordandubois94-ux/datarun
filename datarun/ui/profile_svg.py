@@ -1,4 +1,4 @@
-"""La montagne de la page d'accueil : le profil de la course dont la crête s'allume en rouge au fil de la prépa.
+"""La montagne de la page d'accueil : le profil de la course dont la crête s'allume en or au fil de la prépa.
 
 La silhouette est un SVG étiré sur toute la largeur ; les textes et le marqueur sont en HTML par-dessus."""
 from __future__ import annotations

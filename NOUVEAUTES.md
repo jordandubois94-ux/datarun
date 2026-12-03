@@ -1,3 +1,13 @@
+# DATARUN — version 4 (3 décembre 2026)
+
+## Atmosphère « Topo »
+Une feuille de carte la nuit : noir, blanc cassé, gris, or ; un seul rouge sourd pour les alertes. Plus de cartes ni de pastilles :
+des filets fins et du texte. Polices embarquées : Big Shoulders (titres, chiffres), IBM Plex Mono (repères), Instrument Serif italique
+(accents), Inter (texte). Couleurs dans `datarun/ui/theme.py`, style dans `static/style.css` (bloc « Atmosphère Topo » en fin de fichier).
+- Accueil : le vrai relief du Grand Ballon en courbes de niveau, ton parcours en or, une lumière qui suit la souris (`static/topo.js`).
+- Parcours 3D bioluminescent : courbes bleu-vert, parcours or, halo bloom (three r170, `static/vendor/postprocessing`).
+- Versions d'avant : `.superpowers/sauvegardes/avant-topo/` et `.superpowers/sauvegardes/avant-bioluminescent/`.
+
 # DATARUN — version 3 (2 décembre 2026)
 
 ## Habillage sombre, esprit Raycast

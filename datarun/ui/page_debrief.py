@@ -106,7 +106,7 @@ def curves(d: db.Debrief) -> None:
         return out
 
     rows = [("Vitesse", "km/h", data(c.v, 1), theme.JONQUILLE, 170), ("Cardio", "bpm", data(c.hr), theme.BALISE, 170),
-            ("Cadence", "pas/min", data([v if v and v > 100 else None for v in c.cad]), "#b59cff", 90), ("Altitude", "m", data(c.alt), "#8b8c93", 80)]
+            ("Cadence", "pas/min", data([v if v and v > 100 else None for v in c.cad]), theme.OR_CLAIR, 90), ("Altitude", "m", data(c.alt), "#8a8880", 80)]
     rows = [r for r in rows if sum(v is not None for _, v in r[2]) > 5]
     top, grids, xs, ys, series = 30, [], [], [], []
     for i, (name, unit, dat, col, h) in enumerate(rows):
@@ -133,16 +133,16 @@ def curves(d: db.Debrief) -> None:
         if marks:
             s["markArea"] = {"silent": True, "data": marks}
         if len(c.parts) > 1:
-            s["markLine"] = {"silent": True, "symbol": "none", "label": {"show": False}, "lineStyle": {"color": "#8b8c93", "type": "dashed"},
+            s["markLine"] = {"silent": True, "symbol": "none", "label": {"show": False}, "lineStyle": {"color": "#8a8880", "type": "dashed"},
                              "data": [{"xAxis": round(p / 60, 3)} for p in c.parts[1:]]}
         series.append(s)
     idx = list(range(len(rows)))
     ui.echart({
         "backgroundColor": "transparent", "animation": False, "textStyle": {"fontFamily": theme.FONT, "color": theme.BRUME},
-        "grid": grids, "xAxis": xs, "yAxis": ys, "series": series, "axisPointer": {"link": [{"xAxisIndex": "all"}], "lineStyle": {"color": "#8b8c93"}},
-        "tooltip": {"trigger": "axis", "backgroundColor": "#1f2024", "borderWidth": 1, "borderColor": "#3a3b41", "padding": [10, 14], "extraCssText": "box-shadow:0 14px 40px rgba(0,0,0,.6);border-radius:10px",
+        "grid": grids, "xAxis": xs, "yAxis": ys, "series": series, "axisPointer": {"link": [{"xAxisIndex": "all"}], "lineStyle": {"color": "#8a8880"}},
+        "tooltip": {"trigger": "axis", "backgroundColor": "#121211", "borderWidth": 1, "borderColor": "#3a3935", "padding": [10, 14], "extraCssText": "box-shadow:0 14px 40px rgba(0,0,0,.6);border-radius:10px",
                     "textStyle": {"color": theme.LICHEN, "fontFamily": theme.FONT}, ":formatter": TOOLTIP},
-        "dataZoom": [{"type": "slider", "xAxisIndex": idx, "top": top + 2, "height": 22, "showDetail": False, "borderColor": "transparent", "backgroundColor": "#1b1c20",
+        "dataZoom": [{"type": "slider", "xAxisIndex": idx, "top": top + 2, "height": 22, "showDetail": False, "borderColor": "transparent", "backgroundColor": "#121211",
                       "fillerColor": "rgba(87,182,255,.16)", "handleStyle": {"color": theme.JONQUILLE}, "showDataShadow": False}],
     }).classes("w-full mt-2").style(f"height:{top + 30}px")
 
@@ -157,7 +157,7 @@ def rep_panel(d: db.Debrief) -> None:
         kmh = [round(b.kmh, 2) for b in d.reps]
         hr = [round(b.hr) if b.hr else None for b in d.reps]
         o["yAxis"] = [{**o["yAxis"], "name": "km/h", "min": int(min(kmh) - 2), "max": int(max(kmh) + 1.5)}]
-        o["series"] = [{"name": "Vitesse", "type": "bar", "data": kmh, "color": "#2f638f", "itemStyle": {"borderRadius": 5}, "barMaxWidth": 46,
+        o["series"] = [{"name": "Vitesse", "type": "bar", "data": kmh, "color": theme.ECORCE, "itemStyle": {"borderRadius": 1}, "barMaxWidth": 46,
                         "label": {"show": len(kmh) <= 12, "position": "insideBottom", "color": theme.LICHEN, "fontSize": 12, ":formatter": "p => String(p.value.toFixed(1)).replace('.', ',')"}}]
         if any(hr):
             known = [v for v in hr if v]
@@ -213,7 +213,7 @@ def trace(c: db.Courbe) -> str:
     xy = [((x - min(xs)) * s + 12, (y - min(ys)) * s + 12) for x, y in zip(xs, ys)]
     v = sorted(p[2] for p in pts)
     q = [v[int(len(v) * z)] for z in (0.25, 0.5, 0.75)]
-    cols = ["#2d4a63", "#3d7fb4", "#57b6ff", "#d9f0ff"]
+    cols = ["#4a4944", "#8a8880", theme.OR, theme.OR_CLAIR]
     groups: dict[int, list[str]] = {0: [], 1: [], 2: [], 3: []}
     for i in range(len(xy) - 1):
         if pts[i + 1][3] - pts[i][3] < 60:
@@ -222,7 +222,7 @@ def trace(c: db.Courbe) -> str:
     paths = "".join(f'<path d="{"".join(g)}" stroke="{cols[i]}"/>' for i, g in groups.items())
     return (f'<svg class="drd-trace" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Tracé de la séance, plus clair quand tu vas plus vite">'
             f'<g fill="none" stroke-width="3.2" stroke-linecap="round">{paths}</g>'
-            f'<circle cx="{xy[0][0]:.1f}" cy="{xy[0][1]:.1f}" r="6" fill="#ff5f57" stroke="#fff" stroke-width="2"/></svg>')
+            f'<circle cx="{xy[0][0]:.1f}" cy="{xy[0][1]:.1f}" r="6" fill="{theme.OR}" stroke="#fff" stroke-width="2"/></svg>')
 
 
 def compare_text(d: db.Debrief) -> str:
@@ -327,7 +327,7 @@ def build(conn_factory, today_fn) -> None:
                     with ui.column().classes("dr-panel gap-0"):
                         ui.label("Les courbes").classes("dr-h2")
                         ui.label("Passe le curseur pour lire chaque instant, et règle la barre du bas pour zoomer."
-                                 + (" Bandes bleues : tes répétitions." if d.reps else "") + (" Trait pointillé : passage de l'échauffement à la suite." if len(d.courbe.parts) > 1 else "")
+                                 + (" Bandes dorées : tes répétitions." if d.reps else "") + (" Trait pointillé : passage de l'échauffement à la suite." if len(d.courbe.parts) > 1 else "")
                                  + (" Couleurs derrière le cardio : tes zones." if d.zones[0][1] else "")).classes("dr-muted dr-small")
                         curves(d)
 
@@ -375,7 +375,7 @@ def build(conn_factory, today_fn) -> None:
                     if d.courbe and (svg := trace(d.courbe)):
                         with theme.panel():
                             ui.label("Le tracé").classes("dr-h2")
-                            ui.label("Plus c'est clair, plus tu vas vite. Point rouge : départ.").classes("dr-muted dr-small mb-3")
+                            ui.label("Plus c'est clair, plus tu vas vite. Point doré : départ.").classes("dr-muted dr-small mb-3")
                             ui.html(svg, sanitize=False).classes("w-full")
                 if len(d.comparables) <= 1 and not d.courbe:
                     ui.label("Pas encore de séance semblable à comparer.").classes("dr-muted")

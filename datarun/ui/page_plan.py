@@ -127,7 +127,7 @@ def build(conn_factory, today_fn) -> None:
                     f"{theme.nb(t.dplus)} m D+" + (f". Fait : {_fr(done)} h" if done else ""))
 
         def overview() -> str:
-            """Une barre par semaine : sa hauteur est le temps de course prévu, le bleu ce qui est fait."""
+            """Une barre par semaine : sa hauteur est le temps de course prévu, l’or ce qui est fait."""
             today = today_fn()
             now, rows = pe.week_of(today), []
             for w in range(1, N_WEEKS + 1):
@@ -385,7 +385,7 @@ def build(conn_factory, today_fn) -> None:
                 if plan_edit.can_undo(conn):
                     theme.btn("Annuler mon dernier changement", undo, "ghost")
                 theme.btn("Ajouter à mon agenda (.ics)", lambda: ui.navigate.to("/plan.ics", new_tab=True), "ghost")
-            ui.html('<div class="dr-legend"><i style="background:var(--alerte)"></i>séance dure<i style="background:var(--lien)"></i>séance modifiée'
+            ui.html('<div class="dr-legend"><i style="background:var(--or);border-radius:0;transform:rotate(45deg)"></i>séance dure<i style="background:var(--encre)"></i>séance modifiée'
                     "<span>Clique un jour de repos pour ajouter une séance.</span></div><div class=\"dr-legend mt-1\">"
                     + "".join(f'<b><i class="t" style="background:{c}"></i>{n}</b>' for n, c in theme.SEANCE_LEG) + "</div>", sanitize=False).classes("mb-2")
 
@@ -393,7 +393,7 @@ def build(conn_factory, today_fn) -> None:
                         "Clique une séance pour la modifier, ou glisse-la vers un autre jour."):
             with theme.panel("mb-4"):
                 ui.label("Temps de course par semaine").classes("dr-h2")
-                ui.label("En bleu, ce que tu as fait. Clique une semaine pour y aller.").classes("dr-muted dr-small mb-1")
+                ui.label("En or, ce que tu as fait. Clique une semaine pour y aller.").classes("dr-muted dr-small mb-1")
                 view = ui.html(overview(), sanitize=False).classes("w-full")
             top()
             mod = modified_ids()
