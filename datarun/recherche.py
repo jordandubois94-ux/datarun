@@ -20,7 +20,7 @@ SPORT = {"course": "Course à pied", "muscu": "Muscu", "natation": "Natation", "
 # (titre, explication, adresse, mots associés)
 PAGES = [
     ("Ma journée", "Séance du jour, forme, check-in", "/", "accueil aujourd'hui home seance du jour demain synchroniser garmin synchro fatigue cuit presse envie"),
-    ("Coach", "Les bilans et ce qui a changé dans ton plan", "/coach", "bilan conseil modification historique journal claude"),
+    ("Coach", "Les bilans et ce qui a changé dans ton plan", "/coach", "bilan conseil modification historique journal"),
     ("Plan", "Tes 20 semaines, à modifier", "/plan", "programme planning calendrier semaine entrainement deplacer modifier ajouter seance prevue agenda"),
     ("Débrief", "L'analyse complète de ta dernière sortie", "/debrief", "analyse seance derniere commentaire bpm vitesse allure compte rendu"),
     ("Débrief : les courbes", "Vitesse, cardio, cadence, altitude", "/debrief?onglet=Courbes", "graphique courbe bpm cardiaque frequence vitesse cadence altitude"),

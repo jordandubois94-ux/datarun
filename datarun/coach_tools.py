@@ -1,4 +1,4 @@
-"""Commandes du coach (Claude dans Claude Code).
+"""Commandes du coach.
 
     python -m datarun.coach_tools sync
     python -m datarun.coach_tools contexte [--jours 14]

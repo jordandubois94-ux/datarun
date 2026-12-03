@@ -157,7 +157,7 @@ def build(conn_factory, today_fn) -> None:
                         with ui.element("div").classes("dr-row dr-small"):
                             ui.label(k).classes("dr-muted grow")
                             ui.label(v).style("font-weight:600")
-                    ui.label("Pour changer le plan (vacances, maladie, blessure), demande au coach dans Claude Code : "
+                    ui.label("Pour changer le plan (vacances, maladie, blessure), demande au coach : "
                              "il passe par le moteur, qui vérifie les règles de sécurité.") \
                         .classes("dr-faint dr-small mt-2")
                 with theme.panel():

@@ -30,7 +30,7 @@ def build(conn_factory, today_fn) -> None:
                         with theme.panel():
                             ui.label("Pas encore de bilan").classes("dr-h2")
                             ui.label("Le premier arrive dimanche soir. Pour un bilan plus poussé, demande-le au "
-                                     "coach dans Claude Code : il est publié ici.") \
+                                     "coach : il est publié ici.") \
                                 .classes("dr-muted dr-small mt-1")
                     for i, (when, title, text) in enumerate(notes):
                         with theme.panel():
