@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from nicegui import app, run, ui
 
-from datarun import anatomie, backup, course_profile, hebdo, recherche, storage
+from datarun import anatomie, backup, course_profile, demarrage, hebdo, recherche, serveur, storage
 from datarun.config import DB_PATH
 from datarun.ui import (access, feuille, page_analyse, page_coach, page_course, page_courses, page_debrief, page_jourj, page_journal, page_materiel, page_montre, page_niveau,
                         page_parcours, page_plan, page_reglages, page_muscu, page_sante)
@@ -113,15 +113,16 @@ async def hourly():
     await run.io_bound(_bilan_job)                # bilan de la semaine, le dimanche à partir de 17 h
 
 
+app.on_startup(serveur.noter_demarrage)        # permet à DATARUN.pyw de voir si le code a changé depuis
 app.on_startup(daily_backup)
 app.timer(3600, hourly)
 app.timer(40, hourly, once=True)
 
 if __name__ in {"__main__", "__mp_main__"}:
     port = int(os.environ.get("DATARUN_PORT", 8080))
+    wifi = demarrage.wifi_ouvert()                # fermé par défaut : le téléphone passe par « Mes agents » (Tailscale)
     if __name__ == "__main__":
-        print(f"\n  DATARUN\n  PC        : http://127.0.0.1:{port}\n"
-              f"  Téléphone : http://{local_ip()}:{port}  (code d'accès : {access.access_code()})\n")
-    ui.run(host="0.0.0.0", port=port, title="DATARUN", favicon=FAVICON,
+        print(f"\n  DATARUN\n  PC        : http://127.0.0.1:{port}\n" + (f"  Wifi      : http://{local_ip()}:{port}  (code d'accès dans Réglages)\n" if wifi else ""))
+    ui.run(host="0.0.0.0" if wifi else "127.0.0.1", port=port, title="DATARUN", favicon=FAVICON,
            storage_secret=access.secret(), reload=False, show=not os.environ.get("DATARUN_NO_BROWSER"),
            show_welcome_message=False, language="fr", reconnect_timeout=120)

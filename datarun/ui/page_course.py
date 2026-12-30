@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta
 
 from nicegui import run, ui
 
-from datarun import adapt, backup, bilan, courses, debrief, forecast, forme, garmin_sync, hebdo, load, montre, muscu, plan_engine as pe, sante, storage
+from datarun import adapt, backup, bilan, courses, debrief, forecast, forme, garmin_sync, hebdo, load, montre, muscu, plan_engine as pe, sante, storage, volume
 from datarun.config import DB_PATH, N_WEEKS, PLAN_START, RACE_DATE, RACE_DPLUS, RACE_KM
 from datarun.models import RUNNING_KINDS, CheckIn
 from datarun.ui import montre_view as mv, technique_view as tv, theme
@@ -77,12 +77,14 @@ def _segments(description: str) -> list[tuple[str, str]]:
     return out
 
 
-def session_block(s, big: bool = True, cible: str = "") -> None:
-    status = {"faite": "Faite", "ratee": "Ratée"}.get(s.status)
+def session_block(s, big: bool = True, cible: str = "", partie: str = "") -> None:
+    status = {"faite": "Faite en partie" if partie else "Faite", "ratee": "Ratée"}.get(s.status)
     with ui.row().classes("items-center gap-3 no-wrap"):
         ui.label(s.title).classes("dr-title" if big else "dr-h")
         if status:
-            ui.html(theme.chip(status, theme.SAPIN if s.status == "faite" else theme.BALISE), sanitize=False)
+            ui.html(theme.chip(status, (theme.MIEL if partie else theme.SAPIN) if s.status == "faite" else theme.BALISE), sanitize=False)
+    if partie:
+        ui.label(partie[0].upper() + partie[1:]).classes("dr-muted dr-small mt-1")
     art = dessin(s, cible)
     if art:
         ui.html(art, sanitize=False).classes("w-full mt-4")
@@ -222,7 +224,7 @@ def build(conn_factory, today_fn) -> None:
             today, wk = today_fn(), week_no()
             ws = pe.week_start(wk)
             we = ws + timedelta(days=6)
-            t = pe.weekly_targets(float(storage.get_setting(conn, "start_hours", "4.5")), float(storage.get_setting(conn, "start_dplus", "400")))[wk - 1]
+            t = volume.cible(conn, wk)
             done = storage.get_done_sessions(conn, ws, min(we, today)) if ws <= today else []
             runs = [x for x in done if x.sport == "course"]
             dh, dd = sum(x.duration_min for x in runs) / 60, sum(x.dplus_m for x in runs)
@@ -286,7 +288,7 @@ def build(conn_factory, today_fn) -> None:
                     ui.label("Récupère : sommeil, mobilité douce, hydratation." if n >= 0 else "Pas de séance ce jour-là.").classes("dr-muted mt-2")
             for i, s in enumerate(sessions):
                 with ui.column().classes("gap-0 w-full" + (" mt-6" if i else " mt-1")):
-                    session_block(s, i == 0, target(s))
+                    session_block(s, i == 0, target(s), volume.en_partie(s, next((x for x in done if x.group_id == s.done_group_id), None)) if s.status == "faite" else "")
                     if montre.possible(s, today):
                         with ui.element("div").classes("mt-4"):
                             mv.controls(conn, s, today_fn, day_panel.refresh)

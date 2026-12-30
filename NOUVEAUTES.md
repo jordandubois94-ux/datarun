@@ -1,3 +1,9 @@
+# 30 décembre 2026 : le plan suit ce que tu cours vraiment
+- La règle des +10 % part des heures vraiment courues (`datarun/volume.py`). Après une synchro, si moins de 80 % du plan a été couru ces 3
+  dernières semaines, la semaine en cours et la suivante sont allégées. Club, courses et séances que tu as choisies : jamais touchés.
+- Une séance écourtée s'affiche « Faite en partie », avec le détail (« 65 min sur 90 »).
+- L'appli ne répond plus aux autres appareils du wifi. Le téléphone passe par « Mes agents » (Tailscale). À rouvrir dans Réglages si besoin.
+
 # DATARUN — version 4 (3 décembre 2026)
 
 ## Atmosphère « Topo »

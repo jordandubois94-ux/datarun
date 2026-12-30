@@ -76,7 +76,7 @@ py -3.14 -m venv .venv
 .venv\Scripts\python.exe garmin_connexion.py   # une seule fois, pour se connecter à Garmin
 ```
 
-Ensuite, un double-clic sur **`lancer.bat`** ouvre le site sur http://127.0.0.1:8080. Dans Réglages, on peut le faire démarrer avec le PC et scanner un code pour l'ouvrir sur le téléphone.
+Pour l'avoir comme une vraie appli : `.venv\Scripts\python.exe tools\installer_raccourci.py` crée un raccourci **DATARUN** sur le Bureau et dans le menu Démarrer. Il ouvre l'appli dans sa propre fenêtre, démarre le serveur en fond si besoin et le relance tout seul quand le code a changé. (`lancer.bat` marche toujours, avec la console.) Dans Réglages, on peut le faire démarrer avec le PC et scanner un code pour l'ouvrir sur le téléphone.
 
 Le mot de passe Garmin n'est jamais enregistré. Seuls des jetons de connexion sont gardés, hors du projet, dans `~/.garminconnect`.
 

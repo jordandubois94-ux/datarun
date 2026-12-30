@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date, datetime, timedelta
 
-from datarun import load, plan_engine as pe, storage
+from datarun import load, plan_engine as pe, storage, volume
 from datarun.config import PLAN_START
 from datarun.models import HARD, RUNNING_KINDS, CheckIn, PlanChange, PlannedSession
 
@@ -57,24 +57,26 @@ def match_sessions(conn, today: date) -> list[str]:
     done = storage.get_done_sessions(conn, PLAN_START, today)
     used = {s.done_group_id for s in all_planned if s.done_group_id}
     through = _synced_through(conn)
-    n_done = n_missed = 0
+    n_done = n_missed = n_part = 0
     for s in [x for x in all_planned if x.status in ("prevue", "ratee")]:
         match = next((d for d in done if d.day == s.day and d.group_id not in used
                       and d.sport == _kind_family(s.kind)), None)
         if match:
             used.add(match.group_id)
             was_missed = s.status == "ratee"
-            pe.set_status(conn, s, "faite", "Séance trouvée dans Garmin", match.group_id)
+            partie = volume.en_partie(s, match)
+            pe.set_status(conn, s, "faite", f"Séance trouvée dans Garmin, faite en partie : {partie}" if partie else "Séance trouvée dans Garmin", match.group_id)
             if was_missed:
                 _undo_reschedule(conn, s, today)
             n_done += 1
+            n_part += bool(partie)
         elif (s.status == "prevue" and s.day < today and s.kind != "muscu"
               and through is not None and s.day <= through):
             pe.set_status(conn, s, "ratee", "Aucune activité Garmin ce jour-là")
             n_missed += 1
     msgs = []
     if n_done:
-        msgs.append(f"{n_done} séance(s) validée(s) avec tes données Garmin.")
+        msgs.append(f"{n_done} séance(s) validée(s) avec tes données Garmin." + (f" Dont {n_part} faite(s) en partie." if n_part else ""))
     if n_missed:
         msgs.append(f"{n_missed} séance(s) non faite(s).")
     return msgs
@@ -146,7 +148,7 @@ def apply_load_rule(conn, today: date) -> list[str]:
 
 def run_all(conn, today: date) -> list[str]:
     from datarun import forme
-    return (match_sessions(conn, today) + reschedule_missed(conn, today) + apply_load_rule(conn, today)
+    return (match_sessions(conn, today) + volume.suivre(conn, today) + reschedule_missed(conn, today) + apply_load_rule(conn, today)
             + forme.apply(conn, today))
 
 

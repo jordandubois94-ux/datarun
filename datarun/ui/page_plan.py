@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 from fastapi.responses import Response
 from nicegui import app, ui
 
-from datarun import montre, muscu, plan_edit, plan_engine as pe, sante, storage
+from datarun import montre, muscu, plan_edit, plan_engine as pe, sante, storage, volume
 from datarun.config import N_WEEKS, PLAN_START, RACE_DATE, RACE_NAME
 from datarun.models import HARD, RUNNING_KINDS, PlannedSession
 from datarun.ui import montre_view as mv, theme
@@ -82,8 +82,6 @@ def build(conn_factory, today_fn) -> None:
     def plan_page(seance: int | None = None):
         conn = conn_factory()
         pe.ensure_plan(conn)
-        targets = pe.weekly_targets(float(storage.get_setting(conn, "start_hours", "4.5")),
-                                    float(storage.get_setting(conn, "start_dplus", "400")))
         cells: dict[int, ui.html] = {}
         sums: dict[int, ui.label] = {}
 
@@ -118,7 +116,7 @@ def build(conn_factory, today_fn) -> None:
             return "".join(out)
 
         def week_sum(w: int) -> str:
-            ws, t = pe.week_start(w), targets[w - 1]
+            ws, t = pe.week_start(w), volume.cible(conn, w)
             runs = [s for s in storage.get_planned(conn, ws, ws + timedelta(days=6))
                     if s.kind in RUNNING_KINDS and s.status != "remplacee" and not plan_edit.is_race(s)]
             done = sum(x.duration_min for x in storage.get_done_sessions(conn, ws, ws + timedelta(days=6))

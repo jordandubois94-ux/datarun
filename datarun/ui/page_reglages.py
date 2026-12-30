@@ -82,7 +82,12 @@ def build(conn_factory, today_fn) -> None:
 
         def phone():
             port = ui.context.client.request.url.port or 8080
+            ouvert = storage.get_setting(conn, demarrage.WIFI) == "1"
             wifi, prive = demarrage.wifi_ip(), demarrage.prive_ip()
+
+            def regler_wifi(e):
+                storage.set_setting(conn, demarrage.WIFI, "1" if e.value else "0")
+                ui.notify("C'est noté. Ferme et rouvre DATARUN pour l'appliquer.", type="positive")
 
             def qr(ip: str):
                 url = f"http://{ip}:{port}"
@@ -95,12 +100,16 @@ def build(conn_factory, today_fn) -> None:
                         ui.label(f"Code : {access.access_code()}").classes("dr-muted dr-small")
 
             ui.label("À la maison, sur le même wifi").classes("dr-label mt-3")
-            qr(wifi) if wifi else ui.label("Le PC n'est connecté à aucun réseau.").classes("dr-small")
-            ui.label("Si la page ne s'ouvre pas, ton wifi empêche sans doute les appareils de se parler (fréquent en résidence). Utilise alors la solution ci-dessous.") \
-                .classes("dr-muted dr-small mt-2")
+            ui.switch("Ouvrir aussi aux appareils du wifi", value=ouvert, on_change=regler_wifi).classes("mt-1")
+            if ouvert:
+                qr(wifi) if wifi else ui.label("Le PC n'est connecté à aucun réseau.").classes("dr-small")
+                ui.label("Si la page ne s'ouvre pas, ton wifi empêche sans doute les appareils de se parler (fréquent en résidence). Utilise alors la solution ci-dessous.") \
+                    .classes("dr-muted dr-small mt-2")
+            else:
+                ui.label("Fermé : personne d'autre sur ton wifi ne voit cette appli. Ton téléphone passe par la solution ci-dessous.").classes("dr-muted dr-small mt-1")
             ui.label("Partout, en 4G aussi").classes("dr-label mt-5")
             if prive:
-                ui.label("Réseau privé Tailscale actif sur le PC.").classes("dr-small mt-1")
+                ui.label("Réseau privé Tailscale actif sur le PC. Il faut que « Mes agents » soit ouvert, ou en veille.").classes("dr-small mt-1")
                 qr(prive)
             else:
                 ui.label("Tailscale relie ton PC et ton téléphone par un réseau privé et chiffré. Personne d'autre n'y a accès, rien n'est publié sur Internet. "

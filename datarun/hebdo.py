@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timedelta
 
-from datarun import courses, debrief, descente, forme, load, plan_engine as pe, sante, storage
+from datarun import courses, debrief, descente, forme, load, plan_engine as pe, sante, storage, volume
 from datarun.config import N_WEEKS, RACE_DATE
 from datarun.models import HARD, RUNNING_KINDS
 
@@ -43,6 +43,7 @@ def rediger(conn, lundi: date, today: date) -> str:
     in_plan = 1 <= w <= N_WEEKS
     plan = [p for p in storage.get_planned(conn, lundi, fin) if p.status != "remplacee"] if in_plan else []
     ok = [p for p in plan if p.status == "faite"]
+    parties = [p for p in ok if volume.en_partie(p, next((s for s in done if s.group_id == p.done_group_id), None))]
     lines: list[str] = []
 
     # --- en bref
@@ -56,7 +57,7 @@ def rediger(conn, lundi: date, today: date) -> str:
     lines.append(f"**En bref.** {head}")
     if plan:
         past = [p for p in plan if p.day <= today]
-        lines.append(f"**Le plan.** {len(ok)} séance{'s' if len(ok) > 1 else ''} faite{'s' if len(ok) > 1 else ''} sur {len(past)} prévues." + (
+        lines.append(f"**Le plan.** {len(ok)} séance{'s' if len(ok) > 1 else ''} faite{'s' if len(ok) > 1 else ''} sur {len(past)} prévues" + (f", dont {len(parties)} en partie" if parties else "") + "." + (
             "" if len(ok) == len(past) else " Ne rattrape pas celles qui manquent : on repart sur la semaine suivante."))
 
     # --- ce qui ressort
@@ -95,7 +96,7 @@ def rediger(conn, lundi: date, today: date) -> str:
     nw = pe.week_of(nxt)
     if 1 <= nw <= N_WEEKS:
         np_ = [p for p in storage.get_planned(conn, nxt, nxt + timedelta(days=6)) if p.status == "prevue"]
-        t = pe.weekly_targets(float(storage.get_setting(conn, "start_hours", "4.5")), float(storage.get_setting(conn, "start_dplus", "400")))[nw - 1]
+        t = volume.cible(conn, nw)
         typ = pe.WEEK_TYPES[nw - 1]
         sens = {"recup": "semaine de récupération : le repos fait partie du travail", "cross": "semaine de course : arrive frais", "affutage1": "début de l'affûtage",
                 "affutage2": "affûtage : tu dois te sentir trop reposé", "course": "c'est la semaine du Grand Ballon"}.get(typ, "semaine de travail")

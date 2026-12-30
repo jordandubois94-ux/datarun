@@ -21,7 +21,7 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta
 
 from datarun import (adapt, backup, bilan, courses, debrief, descente, forecast, forme, garmin_sync, hebdo,
-                     journal, load, montre, muscu, niveau, plan_edit, plan_engine as pe, race_plan, sante, storage)
+                     journal, load, montre, muscu, niveau, plan_edit, plan_engine as pe, race_plan, sante, storage, volume)
 from datarun.config import DB_PATH, PLAN_START, RACE_DATE, RACE_NAME
 from datarun.models import INTENSITIES, KINDS, RUNNING_KINDS, PlannedSession
 
@@ -51,9 +51,7 @@ def cmd_contexte(conn, today: date, jours: int) -> None:
     else:
         wk = min(w, 20)
         print(f"Semaine {wk}/20 · phase {pe.PHASE_LABEL[pe.phase_of_week(wk)]} · type {pe.WEEK_TYPES[wk - 1]}")
-    h0 = float(storage.get_setting(conn, "start_hours", "4.5"))
-    d0 = float(storage.get_setting(conn, "start_dplus", "400"))
-    t = pe.weekly_targets(h0, d0)[wk - 1]
+    t = volume.cible(conn, wk)
     ws = pe.week_start(wk)
     week = storage.get_planned(conn, ws, ws + timedelta(days=6))
     done = storage.get_done_sessions(conn, ws, ws + timedelta(days=6))
@@ -61,6 +59,9 @@ def cmd_contexte(conn, today: date, jours: int) -> None:
     dd = sum(s.dplus_m for s in done if s.sport == "course")
     print(f"Cible semaine : {t.hours:.1f} h / {t.dplus:.0f} m D+ · prévu {pe.week_hours(week):.1f} h · "
           f"fait {dh:.1f} h / {dd:.0f} m")
+    reel = volume.reference(conn, today)
+    if reel:
+        print(f"PLAN PAS SUIVI : {reel[0]:.1f} h courues au mieux ces 3 dernières semaines. La semaine en cours et la suivante sont recalées dessus après chaque synchro.")
     loads = load.daily_loads(storage.get_done_sessions(conn, today - timedelta(days=27), today))
     a, c, r = load.load_ratio(loads, today)
     print(f"Charge 7 j {a:.0f} · 28 j (moy./sem.) {c:.0f} · ratio {r:.2f}" if r else

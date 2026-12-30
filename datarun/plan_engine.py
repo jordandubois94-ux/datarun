@@ -312,7 +312,8 @@ def _live(s: PlannedSession) -> bool:
 
 
 def week_hours(sessions: list[PlannedSession]) -> float:
-    return sum(s.duration_min for s in sessions if s.kind in RUNNING_KINDS and s.status != "remplacee") / 60
+    """Heures de course faites ou à faire. Une séance ratée ne compte pas : le corps ne l'a pas courue."""
+    return sum(s.duration_min for s in sessions if s.kind in RUNNING_KINDS and _live(s)) / 60
 
 
 def _hard_pairs(sessions: list[PlannedSession]) -> list[str]:
